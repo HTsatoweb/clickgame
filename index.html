@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/png" href="icon.png">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>インクリメンタル絶対神 — HOME PORTAL —</title>
+<script>
+  if (window.self !== window.top) {
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.innerHTML = `
+        <div style="
+          position: fixed;
+          inset: 0;
+          background: #020106;
+          color: #f4f4f5;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          font-family: 'Consolas', 'Fira Code', 'Courier New', monospace, system-ui;
+          z-index: 99999;
+          padding: 20px;
+          text-align: center;
+        ">
+          <div style="
+            background: rgba(20, 14, 38, 0.8);
+            border: 1px solid rgba(255, 0, 85, 0.35);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 0 30px rgba(255, 0, 85, 0.15);
+          ">
+            <h2 style="
+              font-size: 1rem;
+              font-weight: 900;
+              margin: 0 0 16px 0;
+              background: linear-gradient(90deg, #fff, #ff0055);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              letter-spacing: 1px;
+            ">ACCESS BLOCKED</h2>
+            <p style="
+              font-size: 0.8rem;
+              color: #bbb;
+              margin: 0 0 20px 0;
+              line-height: 1.5;
+            ">あなたはこのゲームを読み込むことができません</p>
+            <a href="${window.self.location.href}" target="_top" style="
+              display: inline-block;
+              width: 100%;
+              padding: 12px;
+              background: linear-gradient(90deg, #1b0a33, #2f1057);
+              border: 1px solid rgba(157, 78, 221, 0.5);
+              border-radius: 6px;
+              color: #fff;
+              font-size: 0.8rem;
+              font-weight: 900;
+              text-decoration: none;
+              letter-spacing: 1px;
+              box-shadow: 0 0 12px rgba(157, 78, 221, 0.25);
+              box-sizing: border-box;
+            ">ゲームに飛ぶ</a>
+          </div>
+        </div>
+      `;
+    });
+  }
+</script>
+<style>
+:root {
+  --bg-main: #020106;
+  --bg-panel: rgba(10, 6, 20, 0.9);
+  --border-strong: rgba(0, 255, 204, 0.4);
+  
+  --color-energy: #00ffcc;
+  --color-antimatter: #ff0055;
+  --color-timeline: #9d4edd;
+  --color-galaxy: #3a86ff;
+  --color-kimo: #39ff14;
+  
+  --text-main: #f4f4f5;
+  --text-muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Consolas', 'Fira Code', 'Courier New', monospace, system-ui;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.cyber-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2.5s ease;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(157, 78, 221, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 0, 85, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.15) 0%, transparent 70%);
+}
+
+body.activated .cyber-bg {
+  opacity: 1;
+}
+
+.cyber-grid {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background-image: 
+    linear-gradient(rgba(57, 255, 20, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 85, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  transform: perspective(400px) rotateX(65deg);
+  animation: grid-move 20s linear infinite;
+}
+
+@keyframes grid-move {
+  0% { transform: perspective(400px) rotateX(65deg) translateY(0) rotateZ(0deg); }
+  50% { transform: perspective(400px) rotateX(60deg) translateY(50px) rotateZ(1.5deg); }
+  100% { transform: perspective(400px) rotateX(65deg) translateY(0) rotateZ(0deg); }
+}
+
+.particle {
+  position: absolute;
+  background: var(--color-kimo);
+  border-radius: 30%;
+  box-shadow: 0 0 20px var(--color-kimo);
+  animation: float-particle 8s ease-in-out infinite;
+}
+.particle:nth-child(1) { width: 5px; height: 10px; top: 20%; left: 15%; animation-duration: 7s; }
+.particle:nth-child(2) { width: 7px; height: 4px; top: 70%; left: 80%; animation-duration: 10s; background: var(--color-antimatter); box-shadow: 0 0 20px var(--color-antimatter); }
+.particle:nth-child(3) { width: 6px; height: 6px; top: 40%; left: 85%; animation-duration: 8s; background: var(--color-timeline); box-shadow: 0 0 20px var(--color-timeline); }
+.particle:nth-child(4) { width: 8px; height: 5px; top: 80%; left: 25%; animation-duration: 12s; }
+
+@keyframes float-particle {
+  0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.3; }
+  30% { transform: translateY(-70px) translateX(40px) scale(1.6) rotate(45deg); opacity: 0.9; }
+  70% { transform: translateY(40px) translateX(-30px) scale(0.7) rotate(-45deg); opacity: 0.5; }
+}
+
+/* 起動シネマティック演出（長尺化） */
+.author-screen {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.author-logo-box {
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: all 2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.author-screen.show .author-logo-box {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.author-label {
+  font-size: 0.8rem;
+  letter-spacing: 8px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.author-name {
+  font-size: 2.3rem;
+  font-weight: 900;
+  letter-spacing: 6px;
+  background: linear-gradient(90deg, var(--color-kimo), var(--color-antimatter), var(--color-timeline));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 25px rgba(57, 255, 20, 0.6));
+  animation: author-glitch 4s infinite ease-in-out;
+}
+
+@keyframes author-glitch {
+  0%, 100% { filter: drop-shadow(0 0 25px rgba(57, 255, 20, 0.6)); }
+  50% { filter: drop-shadow(0 0 40px rgba(255, 0, 85, 0.9)) hue-rotate(45deg); }
+}
+
+/* ヘルス＆セーフティ警告画面 */
+.warning-screen {
+  position: fixed;
+  inset: 0;
+  background: #020106;
+  z-index: 9995;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+.warning-box {
+  width: 85%;
+  max-width: 440px;
+  border: 1px solid var(--color-antimatter);
+  background: rgba(15, 5, 15, 0.95);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 40px rgba(255, 0, 85, 0.25);
+  text-align: center;
+  transform: translateY(15px);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.warning-screen.active .warning-box {
+  transform: translateY(0);
+}
+
+.warning-title {
+  font-size: 0.9rem;
+  color: var(--color-antimatter);
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.warning-desc {
+  font-size: 0.72rem;
+  color: #d1d5db;
+  margin-bottom: 25px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.btn-warning-ack {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, rgba(255,0,85,0.2), rgba(157,78,221,0.2));
+  border: 1px solid var(--color-antimatter);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.3s;
+}
+
+.btn-warning-ack:hover {
+  background: var(--color-antimatter);
+  box-shadow: 0 0 25px rgba(255, 0, 85, 0.9);
+}
+
+.library-screen {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 9990;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.library-box {
+  width: 85%;
+  max-width: 450px;
+  border: 1px solid var(--color-timeline);
+  background: rgba(5, 2, 12, 0.9);
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(157, 78, 221, 0.3);
+  text-align: left;
+}
+
+.library-title {
+  font-size: 0.8rem;
+  color: var(--color-timeline);
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  border-bottom: 1px dashed rgba(157, 78, 221, 0.4);
+  padding-bottom: 8px;
+}
+
+.lib-line {
+  font-size: 0.7rem;
+  color: #a1a1aa;
+  margin: 8px 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.4s ease;
+}
+
+.lib-line.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lib-line.highlight {
+  color: var(--color-energy);
+  text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+}
+
+.name-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 1, 6, 0.95);
+  z-index: 9980;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+  backdrop-filter: blur(15px);
+}
+
+.name-screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.name-box {
+  width: 90%;
+  max-width: 420px;
+  background: var(--bg-panel);
+  border: 1px solid var(--color-energy);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 0 50px rgba(0, 255, 204, 0.25);
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.name-screen.active .name-box {
+  transform: scale(1);
+}
+
+.name-title {
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--color-energy);
+  margin-bottom: 10px;
+  text-shadow: 0 0 12px rgba(0, 255, 204, 0.4);
+}
+
+.name-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.name-input {
+  width: 100%;
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(0, 255, 204, 0.4);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 1rem;
+  text-align: center;
+  letter-spacing: 2px;
+  outline: none;
+  margin-bottom: 20px;
+  transition: all 0.3s;
+  user-select: text;
+}
+
+.name-input:focus {
+  border-color: var(--color-energy);
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+}
+
+.btn-name-submit {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, rgba(0, 255, 204, 0.2), rgba(58, 134, 255, 0.2));
+  border: 2px solid var(--color-energy);
+  border-radius: 6px;
+  color: var(--color-energy);
+  font-size: 0.9rem;
+  font-weight: 900;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.3s;
+}
+
+.btn-name-submit:hover {
+  background: var(--color-energy);
+  color: #000;
+  box-shadow: 0 0 30px rgba(0, 255, 204, 0.9);
+}
+
+.home-container {
+  width: 90%;
+  max-width: 500px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 40px 30px;
+  box-shadow: 0 0 60px rgba(57, 255, 20, 0.12), inset 0 0 35px rgba(255, 0, 85, 0.12);
+  text-align: center;
+  position: relative;
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1), transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+body.activated .home-container {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  animation: panel-glitch-idle 8s infinite ease-in-out;
+}
+
+@keyframes panel-glitch-idle {
+  0%, 95%, 100% { transform: translate(0, 0); box-shadow: 0 0 60px rgba(57, 255, 20, 0.12), inset 0 0 35px rgba(255, 0, 85, 0.12); }
+  96% { transform: translate(-3px, 2px); box-shadow: 0 0 50px rgba(255, 0, 85, 0.4), inset 0 0 25px rgba(57, 255, 20, 0.3); }
+  98% { transform: translate(3px, -2px); border-color: var(--color-antimatter); }
+}
+
+.home-title {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+  background: linear-gradient(90deg, #fff, var(--color-kimo), var(--color-timeline), var(--color-antimatter));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(57,255,20,0.4));
+}
+
+.god-display {
+  font-size: 0.8rem;
+  color: var(--color-energy);
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+  text-shadow: 0 0 8px rgba(0, 255, 204, 0.3);
+}
+
+.home-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btn-menu {
+  width: 100%;
+  padding: 18px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  border: none;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-start {
+  background: linear-gradient(90deg, rgba(57, 255, 20, 0.1), rgba(255, 0, 85, 0.1));
+  border: 2px solid var(--color-kimo);
+  color: var(--color-kimo);
+  box-shadow: 0 0 25px rgba(57, 255, 20, 0.2);
+}
+
+.btn-start.hard {
+  border-color: var(--color-antimatter);
+  color: var(--color-antimatter);
+  background: linear-gradient(90deg, rgba(255, 0, 85, 0.1), rgba(157, 78, 221, 0.1));
+  box-shadow: 0 0 25px rgba(255, 0, 85, 0.2);
+}
+
+.btn-reset {
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid var(--text-muted);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 14px;
+}
+
+.btn-start:hover {
+  background: var(--color-kimo);
+  color: #000;
+  box-shadow: 0 0 50px rgba(57, 255, 20, 0.9), 0 0 100px rgba(255, 0, 85, 0.5);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-start.hard:hover {
+  background: var(--color-antimatter);
+  color: #fff;
+  box-shadow: 0 0 50px rgba(255, 0, 85, 0.9), 0 0 100px rgba(157, 78, 221, 0.5);
+}
+
+.btn-reset:hover {
+  border-color: var(--color-antimatter);
+  color: var(--color-antimatter);
+  background: rgba(255, 0, 85, 0.05);
+}
+
+.version-tag {
+  position: absolute;
+  bottom: 12px;
+  right: 18px;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.reset-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 10500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.reset-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.reset-modal-content {
+  width: 90%;
+  max-width: 400px;
+  background: rgba(15, 8, 25, 0.95);
+  border: 2px solid var(--color-antimatter);
+  border-radius: 12px;
+  padding: 30px 24px;
+  box-shadow: 0 0 40px rgba(255, 0, 85, 0.3);
+  text-align: left;
+}
+
+.reset-modal-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--color-antimatter);
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.reset-modal-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.checkbox-label:hover {
+  background: rgba(255, 0, 85, 0.05);
+  border-color: rgba(255, 0, 85, 0.4);
+}
+
+.checkbox-label input[type="checkbox"] {
+  display: none;
+}
+
+.custom-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--text-muted);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .custom-checkbox {
+  border-color: var(--color-antimatter);
+  background: rgba(255, 0, 85, 0.2);
+  box-shadow: 0 0 12px rgba(255, 0, 85, 0.6);
+}
+
+.custom-checkbox::after {
+  content: '';
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 2px;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .custom-checkbox::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.reset-modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-modal-action {
+  flex: 1;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 900;
+  font-size: 0.85rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  border: none;
+}
+
+.btn-execute {
+  background: var(--color-antimatter);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+}
+
+.btn-execute:hover {
+  background: #ff1a66;
+}
+
+.btn-cancel {
+  background: transparent;
+  border: 1px solid var(--text-muted);
+  color: var(--text-muted);
+}
+
+.btn-cancel:hover {
+  border-color: var(--text-main);
+  color: var(--text-main);
+}
+
+.warp-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #ffffff 0%, var(--color-kimo) 25%, var(--color-antimatter) 60%, #000000 100%);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.05) rotate(-45deg);
+  transition: opacity 0.8s cubic-bezier(0.9, 0, 0.8, 1), transform 0.8s cubic-bezier(0.7, 0, 0.9, 1);
+  mix-blend-mode: hard-light;
+}
+
+body.warping .warp-overlay {
+  opacity: 1;
+  transform: scale(35) rotate(180deg);
+  pointer-events: auto;
+}
+
+body.warping .home-container {
+  transform: scale(1.4) rotate(-8deg) skew(15deg, -10deg);
+  opacity: 0;
+  filter: blur(20px) hue-rotate(270deg);
+}
+
+@keyframes kimo-shake {
+  0% { transform: translate(0, 0) rotate(0deg); filter: invert(0); }
+  10% { transform: translate(-15px, 12px) rotate(-3deg); filter: invert(0.2) hue-rotate(90deg); }
+  30% { transform: translate(15px, -12px) rotate(4deg); filter: invert(0.5) hue-rotate(180deg); }
+  50% { transform: translate(-10px, -15px) rotate(-2deg); filter: invert(0.1) hue-rotate(270deg); }
+  70% { transform: translate(12px, 10px) rotate(3deg); filter: invert(0.3); }
+  90% { transform: translate(-5px, -5px) rotate(-1deg); filter: invert(0.8); }
+  100% { transform: translate(0, 0) rotate(0deg); filter: invert(0); }
+}
+
+body.warping {
+  animation: kimo-shake 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.copyright {
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  font-size: 11px;
+  color: #666;
+  z-index: 9999;
+}
+
+/* ゲーム終了ボタン：既存UIへの最小追加 */
+.btn-exit-game {
+  background: rgba(255, 0, 85, 0.06);
+  border: 1px solid rgba(255, 0, 85, 0.65);
+  color: #ff6688;
+  font-size: 0.82rem;
+  padding: 12px;
+}
+.btn-exit-game:hover {
+  background: rgba(255, 0, 85, 0.18);
+  border-color: var(--color-antimatter);
+  color: #fff;
+  box-shadow: 0 0 22px rgba(255, 0, 85, 0.3);
+}
+.exit-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 1, 6, 0.97);
+  color: var(--text-main);
+  text-align: center;
+}
+.exit-screen.active { display: flex; }
+.exit-box {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  border: 1px solid var(--color-antimatter);
+  border-radius: 12px;
+  background: rgba(15, 5, 15, 0.98);
+  box-shadow: 0 0 35px rgba(255, 0, 85, 0.2);
+}
+.exit-box h2 { color: var(--color-antimatter); font-size: 1rem; letter-spacing: 2px; }
+.exit-box p { color: #d1d5db; font-size: 0.8rem; line-height: 1.7; }
+.exit-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.exit-actions button {
+  width: 100%; padding: 12px; border-radius: 6px; cursor: pointer;
+  color: var(--text-main); background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.25); font-weight: 800;
+}
+.exit-actions button:hover { border-color: var(--color-energy); }
+
+</style>
+</head>
+<body>
+<div class="copyright">&copy; 2026 HTsatoweb</div>
+<div class="author-screen" id="authorScreen">
+  <div class="author-logo-box">
+    <div class="author-label">PRESENTS BY</div>
+    <div class="author-name">HTsatoweb</div>
+  </div>
+</div>
+
+<div class="warning-screen" id="warningScreen">
+  <div class="warning-box">
+    <div class="warning-title">⚠ HEALTH & SAFETY WARNING</div>
+    <div class="warning-desc">
+      本ゲームには、激しい光の点滅、画面のフラッシュ演出、および高刺激なサイバーエフェクトが含まれております。<br><br>
+      光過敏性発作やてんかんの症状持ちの方、体調がすぐれない方はプレイをお控えください。また、プレイ時は部屋を明るくし、画面から十分な距離をとってください。<br><br>
+      またclickタップするゲームなので腱鞘炎にご注意ください
+    </div>
+    <button class="btn-warning-ack" id="ackWarningBtn">▶ 理解して進む</button>
+  </div>
+</div>
+
+<div class="library-screen" id="libraryScreen">
+  <div class="library-box">
+    <div class="library-title">SYSTEM SPEC & LIBRARIES</div>
+    <div class="lib-line" id="l1">> Core Engine: Vanilla JavaScript (ES6+)</div>
+    <div class="lib-line" id="l2">> Audio Subsystem: Web Audio API</div>
+    <div class="lib-line" id="l3">> Calculation Module: Decimal.js</div>
+    <div class="lib-line" id="l4">> Localization: Google Translate Module</div>
+    <div class="lib-line highlight" id="l5">> [READY] ALL MODULES VERIFIED.</div>
+  </div>
+</div>
+
+<div class="name-screen" id="nameScreen">
+  <div class="name-box">
+    <div class="name-title">IDENTITY REGISTRATION</div>
+    <div class="name-desc">降臨する絶対神の御名を入力してください。<br>(未入力の場合「名無しの神」になります)</div>
+    <input type="text" id="godNameInput" class="name-input" placeholder="神の名前を入力..." maxlength="20" value="名無しの神">
+    <button class="btn-name-submit" id="submitNameBtn">▶ 確定して起動する</button>
+  </div>
+</div>
+
+<div class="warp-overlay"></div>
+
+<div class="cyber-bg">
+  <div class="cyber-grid"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+</div>
+
+<div class="home-container">
+  <div class="home-subtitle">インクリメンタル絶対神</div>
+  <div class="home-title">INFINITY MATRIX OMEGA</div>
+  <div class="god-display" id="displayGodName">GOD: <span>名無しの神</span></div>
+  
+  <div class="menu-list">
+   <button class="btn-menu btn-start hard" id="startHardBtn">▶ 難易度：難しい (MZ) 新版</button>
+    <button class="btn-menu btn-start" id="startEasyBtn">▶ 難易度：簡単 (KN) 旧版</button>
+    <button class="btn-menu btn-reset" id="openResetModalBtn">⚠ セーブデータ初期化 / 設定</button>
+      <a href="gamerule.html" class="btn-menu" style="display: flex; align-items: center; justify-content: center; text-decoration: none; border-color: var(--color-energy); color: var(--color-energy); background: rgba(0, 255, 204, 0.05);">
+        📖 MODAPI 解説
+    </a>
+    <!-- 追加したダウンロードページへのボタン -->
+    <a href="download.html" class="btn-menu" style="display: flex; align-items: center; justify-content: center; text-decoration: none; border-color: var(--color-galaxy); color: var(--color-galaxy); background: rgba(58, 134, 255, 0.05);">
+        📥 ダウンロードターミナル
+    </a>
+    <button class="btn-menu btn-exit-game" id="exitGameBtn" type="button">■ ゲームを終了する</button>
+  </div>
+
+  <div class="version-tag">home v6.2</div>
+</div>
+
+<div class="exit-screen" id="exitScreen" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+  <div class="exit-box">
+    <h2 id="exitTitle">GAME SESSION ENDED</h2>
+    <p>ゲームの音声と演出を停止しました。<br>
+    ブラウザーの安全機能により、このページからタブを自動で閉じられない場合があります。</p>
+    <p><strong>タブを閉じる：</strong> Windowsでは <kbd>Ctrl</kbd> + <kbd>W</kbd>、またはタブの「×」を押してください。</p>
+    <div class="exit-actions">
+      <button type="button" id="tryCloseWindowBtn">もう一度ウィンドウを閉じる</button>
+      <button type="button" id="returnFromExitBtn">ゲームメニューに戻る</button>
+    </div>
+  </div>
+</div>
+
+<div class="reset-modal" id="resetModal">
+  <div class="reset-modal-content">
+    <div class="reset-modal-title">SYSTEM SETTINGS</div>
+    <div class="reset-modal-desc">セーブデータの初期化や、神の名の変更が行えます。</div>
+    
+    <div style="margin-bottom: 20px;">
+      <button class="btn-modal-action" id="openNameChangeBtn" style="width: 100%; background: rgba(0, 255, 204, 0.1); border: 1px solid var(--color-energy); color: var(--color-energy); padding: 10px; font-size: 0.8rem; cursor: pointer;">⚙ 神の名前を変更する</button>
+    </div>
+
+    <div class="reset-modal-title" style="font-size: 0.85rem; margin-bottom: 10px;">SAVE DATA RESET</div>
+    <div class="checkbox-group">
+      <label class="checkbox-label">
+        <input type="checkbox" id="resetMzCheck">
+        <span class="custom-checkbox"></span>
+        難しい (MZ) [ 新版 ]
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="resetKnCheck">
+        <span class="custom-checkbox"></span>
+        簡単 (KN) [ 旧版 ]
+      </label>
+    </div>
+
+    <div class="reset-modal-actions">
+      <button class="btn-modal-action btn-execute" id="executeResetBtn">チェック項目を消去</button>
+      <button class="btn-modal-action btn-cancel" id="cancelResetBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('click', () => {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen().catch(() => {});
+    } else if (elem.webkitRequestFullscreen) {
+      elem.webkitRequestFullscreen();
+    }
+  }
+}, { once: true });
+
+class KimoSoundManager {
+  static initContext() {
+    if (!this.audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      this.audioCtx = new AudioContext();
+    }
+    if (this.audioCtx.state === 'suspended') {
+      this.audioCtx.resume();
+    }
+  }
+
+  static playAuthorSound() {
+    try {
+      this.initContext();
+      const ctx = this.audioCtx;
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(90, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 1.8);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.15, now + 0.5);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 2.2);
+    } catch(e) {}
+  }
+
+  static playWarningBeep() {
+    try {
+      this.initContext();
+      const ctx = this.audioCtx;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(330, now + 0.3);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.linearRampToValueAtTime(0.001, now + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } catch(e) {}
+  }
+
+  static playBootSound(onFinished) {
+    try {
+      this.initContext();
+      const ctx = this.audioCtx;
+      const now = ctx.currentTime;
+
+      [55, 57.5, 110, 112].forEach((freq, index) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+
+        osc.type = index % 2 === 0 ? 'sawtooth' : 'square';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 2.0);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.8, now + 4.0);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(150, now);
+        filter.frequency.linearRampToValueAtTime(1500, now + 2.0);
+        filter.frequency.linearRampToValueAtTime(250, now + 4.0);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.12, now + 1.2);
+        gain.gain.setValueAtTime(0.12, now + 3.0);
+        gain.gain.linearRampToValueAtTime(0.001, now + 4.0);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 4.0);
+      });
+
+      if (typeof onFinished === 'function') {
+        setTimeout(onFinished, 3200);
+      }
+    } catch (e) {
+      if (typeof onFinished === 'function') onFinished();
+    }
+  }
+
+  static startBGM() {
+    if (this.bgmPlaying) return;
+    this.bgmPlaying = true;
+
+    try {
+      const ctx = this.audioCtx;
+      const creepyChords = [
+        [220, 233.08, 329.63],
+        [174.61, 185.00, 261.63],
+        [130.81, 138.59, 196.00],
+        [164.81, 174.61, 246.94] 
+      ];
+
+      let chordIndex = 0;
+      let noteIndex = 0;
+
+      const playStep = () => {
+        if (!this.bgmPlaying) return;
+        const now = ctx.currentTime;
+        const currentChord = creepyChords[chordIndex];
+        const freq = currentChord[noteIndex];
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = noteIndex === 1 ? 'sawtooth' : 'sine';
+        osc.frequency.setValueAtTime(freq * 1.5, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.03, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
+
+        noteIndex++;
+        if (noteIndex >= currentChord.length) {
+          noteIndex = 0;
+          chordIndex = (chordIndex + 1) % creepyChords.length;
+        }
+
+        setTimeout(playStep, 220);
+      };
+
+      playStep();
+    } catch (e) {}
+  }
+
+  static playWarpSound() {
+    try {
+      this.initContext();
+      this.bgmPlaying = false; 
+      const ctx = this.audioCtx;
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(80, now);
+      osc.frequency.exponentialRampToValueAtTime(2400, now + 0.6);
+      osc.frequency.exponentialRampToValueAtTime(400, now + 0.8);
+
+      gain.gain.setValueAtTime(0.4, now);
+      gain.gain.linearRampToValueAtTime(0.01, now + 0.85);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      
+      osc.start(now);
+      osc.stop(now + 0.85);
+    } catch (e) {}
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const authorScreen = document.getElementById('authorScreen');
+  const warningScreen = document.getElementById('warningScreen');
+  const ackWarningBtn = document.getElementById('ackWarningBtn');
+  const libraryScreen = document.getElementById('libraryScreen');
+  const nameScreen = document.getElementById('nameScreen');
+  const godNameInput = document.getElementById('godNameInput');
+  const submitNameBtn = document.getElementById('submitNameBtn');
+  const displayGodName = document.getElementById('displayGodName').querySelector('span');
+
+  const savedGodName = localStorage.getItem('infinity_game_player_name');
+  const hasRegistered = localStorage.getItem('infinity_game_registered');
+
+  if (savedGodName) {
+    godNameInput.value = savedGodName;
+    displayGodName.textContent = savedGodName;
+  }
+
+  if (hasRegistered) {
+    authorScreen.style.display = 'none';
+    warningScreen.style.display = 'none';
+    libraryScreen.style.display = 'none';
+    nameScreen.style.display = 'none';
+    document.body.classList.add('activated');
+    KimoSoundManager.startBGM();
+  } else {
+    // 初回起動シネマティックシーケンス（演出を長尺化・優雅に調整）
+    setTimeout(() => {
+      authorScreen.classList.add('show');
+      KimoSoundManager.playAuthorSound();
+    }, 400);
+
+    // 作者ロゴ消灯 → ヘルス＆セーフティ警告表示（時間を長めにとる）
+    setTimeout(() => {
+      authorScreen.style.opacity = '0';
+      authorScreen.style.pointerEvents = 'none';
+      
+      warningScreen.style.opacity = '1';
+      warningScreen.style.pointerEvents = 'auto';
+      warningScreen.classList.add('active');
+      KimoSoundManager.playWarningBeep();
+    }, 3800);
+
+    ackWarningBtn.addEventListener('click', () => {
+      warningScreen.style.opacity = '0';
+      warningScreen.style.pointerEvents = 'none';
+
+      libraryScreen.style.opacity = '1';
+      libraryScreen.style.pointerEvents = 'auto';
+
+      ['l1', 'l2', 'l3', 'l4', 'l5'].forEach((id, idx) => {
+        setTimeout(() => {
+          document.getElementById(id).classList.add('active');
+        }, idx * 300); // スペック検証の文字を1つずつじっくり表示
+      });
+
+      setTimeout(() => {
+        libraryScreen.style.opacity = '0';
+        libraryScreen.style.pointerEvents = 'none';
+
+        nameScreen.classList.add('active');
+        godNameInput.focus();
+
+        setTimeout(() => {
+          authorScreen.remove();
+          warningScreen.remove();
+          libraryScreen.remove();
+        }, 1200);
+      }, 4200);
+    }, { once: true });
+  }
+
+  submitNameBtn.addEventListener('click', () => {
+    let finalName = godNameInput.value.trim();
+    if (!finalName) {
+      finalName = "名無しの神";
+    }
+
+    localStorage.setItem('infinity_game_player_name', finalName);
+    localStorage.setItem('infinity_game_registered', 'true');
+    displayGodName.textContent = finalName;
+
+    nameScreen.style.opacity = '0';
+    nameScreen.style.pointerEvents = 'none';
+
+    document.body.classList.add('activated');
+
+    KimoSoundManager.playBootSound(() => {
+      KimoSoundManager.startBGM();
+    });
+
+    setTimeout(() => {
+      nameScreen.remove();
+    }, 800);
+  });
+
+  godNameInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      submitNameBtn.click();
+    }
+  });
+});
+
+const resetModal = document.getElementById('resetModal');
+const openResetModalBtn = document.getElementById('openResetModalBtn');
+const cancelResetBtn = document.getElementById('cancelResetBtn');
+const executeResetBtn = document.getElementById('executeResetBtn');
+const openNameChangeBtn = document.getElementById('openNameChangeBtn');
+
+const resetMzCheck = document.getElementById('resetMzCheck');
+const resetKnCheck = document.getElementById('resetKnCheck');
+
+openResetModalBtn.addEventListener('click', () => {
+  resetMzCheck.checked = false;
+  resetKnCheck.checked = false;
+  resetModal.classList.add('active');
+});
+
+cancelResetBtn.addEventListener('click', () => {
+  resetModal.classList.remove('active');
+});
+
+resetModal.addEventListener('click', (e) => {
+  if (e.target === resetModal) {
+    resetModal.classList.remove('active');
+  }
+});
+
+openNameChangeBtn.addEventListener('click', () => {
+  const currentName = localStorage.getItem('infinity_game_player_name') || "名無しの神";
+  const newName = prompt("新しい神の名前を入力してください：", currentName);
+  if (newName !== null) {
+    const finalName = newName.trim() || "名無しの神";
+    localStorage.setItem('infinity_game_player_name', finalName);
+    document.getElementById('displayGodName').querySelector('span').textContent = finalName;
+    alert(`神の名前を「${finalName}」に変更しました。`);
+  }
+});
+
+executeResetBtn.addEventListener('click', () => {
+  let clearedCount = 0;
+
+  if (resetMzCheck.checked) {
+    localStorage.removeItem('your_game_save_MZ_key');
+    clearedCount++;
+  }
+
+  if (resetKnCheck.checked) {
+    localStorage.removeItem('your_game_save_KN_key');
+    clearedCount++;
+  }
+
+  if (clearedCount > 0) {
+    alert('選択されたセーブデータを初期化しました。');
+  } else {
+    alert('消去するモードが選択されていません。');
+    return;
+  }
+
+  resetModal.classList.remove('active');
+});
+
+document.getElementById('startHardBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  KimoSoundManager.playWarpSound();
+  document.body.classList.add('warping');
+
+  setTimeout(() => {
+    window.location.href = 'MZclickgame.html';
+  }, 800);
+});
+
+document.getElementById('startEasyBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  KimoSoundManager.playWarpSound();
+  document.body.classList.add('warping');
+
+  setTimeout(() => {
+    window.location.href = 'KNclickgame.html';
+  }, 800);
+});
+
+document.querySelectorAll('.checkbox-label').forEach(label => {
+  const checkbox = label.querySelector('input[type="checkbox"]');
+  const customBox = label.querySelector('.custom-checkbox');
+
+  customBox.addEventListener('click', (e) => {
+    e.preventDefault();
+    checkbox.checked = !checkbox.checked;
+  });
+});
+
+// ゲーム終了：可能な環境ではタブ/ウィンドウを閉じ、禁止された場合は終了案内を表示
+(() => {
+  const exitBtn = document.getElementById('exitGameBtn');
+  const exitScreen = document.getElementById('exitScreen');
+  const tryCloseBtn = document.getElementById('tryCloseWindowBtn');
+  const returnBtn = document.getElementById('returnFromExitBtn');
+  let ended = false;
+
+  function stopGameSession() {
+    ended = true;
+    try {
+      if (typeof KimoSoundManager !== 'undefined') {
+        KimoSoundManager.bgmPlaying = false;
+        if (KimoSoundManager.audioCtx && KimoSoundManager.audioCtx.state !== 'closed') {
+          KimoSoundManager.audioCtx.close().catch(() => {});
+        }
+      }
+    } catch (_) {}
+    try { document.body.classList.remove('warping'); } catch (_) {}
+    try { document.body.classList.remove('activated'); } catch (_) {}
+    try { document.exitFullscreen?.().catch(() => {}); } catch (_) {}
+  }
+
+  async function tryCloseWindow() {
+    // pywebview で実行中なら、Python 側の終了APIを呼び出してアプリ本体を閉じます。
+    try {
+      if (window.pywebview && window.pywebview.api &&
+          typeof window.pywebview.api.close_app === 'function') {
+        await window.pywebview.api.close_app();
+        return;
+      }
+    } catch (err) {
+      console.warn('アプリ終了APIを呼び出せませんでした:', err);
+    }
+
+    // 通常のブラウザーでは、許可されたタブ以外は window.close() が拒否される場合があります。
+    try { window.open('', '_self'); } catch (_) {}
+    try { window.close(); } catch (_) {}
+    window.setTimeout(() => {
+      if (!window.closed) {
+        exitScreen.classList.add('active');
+        exitScreen.style.display = 'flex';
+      }
+    }, 150);
+  }
+
+  exitBtn?.addEventListener('click', () => {
+    if (ended) return;
+    stopGameSession();
+    tryCloseWindow();
+  });
+
+  tryCloseBtn?.addEventListener('click', () => {
+    stopGameSession();
+    tryCloseWindow();
+  });
+
+  returnBtn?.addEventListener('click', () => {
+    exitScreen.classList.remove('active');
+    exitScreen.style.display = 'none';
+    document.body.classList.add('activated');
+    ended = false;
+    // AudioContext は終了時に閉じているため、BGMは自動再開しません。
+  });
+})();
+</script>
+</body>
+</html>

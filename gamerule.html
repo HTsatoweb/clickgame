@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <title>Infinity Matrix Omega - Complete ModAPI Technical Reference</title>
+    <style>
+        :root {
+            --bg-color: #0d0914;
+            --panel-bg: rgba(20, 14, 30, 0.9);
+            --color-energy: #00ffcc;
+            --color-antimatter: #ff0055;
+            --color-time: #9d4edd;
+            --text-main: #f0f0f5;
+            --text-muted: #a0a0b0;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            font-size: 10.5pt;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-banner {
+            background: linear-gradient(135deg, #150b24, #2a1b4e);
+            border: 2px solid var(--color-time);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(157, 78, 221, 0.3);
+            position: relative;
+        }
+        .header-banner h1 {
+            margin: 0 0 10px 0;
+            font-size: 20pt;
+            color: var(--color-energy);
+            letter-spacing: 1px;
+        }
+        .header-banner p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 10.5pt;
+        }
+        .top-actions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .btn-back {
+            background: rgba(0, 255, 204, 0.1);
+            border: 1px solid var(--color-energy);
+            color: var(--color-energy);
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        .btn-back:hover {
+            background: var(--color-energy);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+        }
+        .lang-select {
+            background: rgba(157, 78, 221, 0.2);
+            border: 1px solid var(--color-time);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        .lang-select:hover {
+            border-color: var(--color-energy);
+        }
+        .lang-select option {
+            background: #150b24;
+            color: var(--text-main);
+        }
+        h2 {
+            font-size: 15pt;
+            color: var(--color-energy);
+            border-left: 4px solid var(--color-energy);
+            padding-left: 10px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+        h3 {
+            font-size: 12pt;
+            color: var(--color-time);
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin: 0 0 12px 0;
+        }
+        ul {
+            margin: 0 0 15px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: top;
+            font-size: 9.5pt;
+        }
+        th {
+            background-color: rgba(157, 78, 221, 0.2);
+            color: var(--color-energy);
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        .code-block {
+            background-color: #08050c;
+            color: #dcdcdc;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            padding: 14px 16px;
+            border-radius: 6px;
+            font-size: 9.5pt;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+        .code-keyword { color: #569cd6; }
+        .code-string { color: #ce9178; }
+        .code-function { color: #dcdcaa; }
+        .code-comment { color: #6a9955; }
+        .callout {
+            background-color: rgba(0, 255, 204, 0.05);
+            border-left: 4px solid var(--color-energy);
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 0 6px 6px 0;
+            font-size: 10pt;
+        }
+        .section-box {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-banner">
+        <div class="top-actions">
+            <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="ja">JP (日本語)</option>
+                <option value="en">EN (English)</option>
+                <option value="cn">CN (简体中文)</option>
+                <option value="kr">KR (한국어)</option>
+            </select>
+            <a href="index.html" class="btn-back" data-i18n="backBtn">◀ index.html に戻る</a>
+        </div>
+        <h1 data-i18n="title">Infinity Matrix Omega - Complete ModAPI Technical Reference</h1>
+        <p data-i18n="subtitle">プロフェッショナルMOD開発者のための全エンドポイント、限界値・計算精度制御システム、およびイベントフック完全拡張リファレンス</p>
+    </div>
+
+    <div class="callout" data-i18n="calloutText">
+        <strong>アーキテクチャ概要:</strong> <code>window.ModAPI</code> はゲームのメインスレッドおよびグローバルスコープ（<code>game</code>オブジェクト、各種計算関数、<code>Decimal</code>コンテキスト）と完全に同期しています。新規追加された限界値（Threshold）および精度管理（Decimal Config）APIにより、極限の数値シミュレーションやエンドレスモード拡張が完全にサポートされます。
+    </div>
+
+    <h2 data-i18n="sec1Title">1. 内部データ構造・型安全性と新規拡張モジュール</h2>
+    <div class="section-box">
+        <p data-i18n="sec1Desc">本システムでは、肥大化する数値を扱うために <code>decimal.js</code>（ラップ関数 <code>D()</code>）を採用し、状態変化のたびに自動的に <code>refreshUI()</code> がコールされます。</p>
+        <ul>
+            <li><strong data-i18n="sec1Li1Head">エネルギー・限界値管理 (<code>currentEnergyThreshold</code> / <code>infinityDecimal</code>):</strong> <span data-i18n="sec1Li1Desc">ゲームの勝利条件やオーバーフロー上限を動的に変更するためのステートが拡張されました。文字列・数値・Decimalオブジェクトのいずれも安全にバリデーションされます。</span></li>
+            <li><strong data-i18n="sec1Li2Head">計算精度制御 (<code>Decimal.set()</code> ラッパー):</strong> <span data-i18n="sec1Li2Desc"><code>precision</code>, <code>rounding</code>, <code>toExpNeg</code>, <code>toExpPos</code> などの小数・指数演算パラメータを外部から動的にチューニング可能です。</span></li>
+        </ul>
+    </div>
+
+    <h2 data-i18n="sec2Title">2. 全エンドポイント詳細リファレンス</h2>
+    
+    <h3 data-i18n="subSec1Title">■ 資源管理・操作系API</h3>
+    <table>
+        <tr>
+            <th data-i18n="thMethod">メソッド名</th>
+            <th data-i18n="thArgs">引数</th>
+            <th data-i18n="thReturn">戻り値</th>
+            <th data-i18n="thDesc">詳細仕様・エラーハンドリング</th>
+        </tr>
+        <tr>
+            <td><code>getEnergy() / setEnergy(v) / addEnergy(v) / subEnergy(v) / clearEnergy()</code></td>
+            <td data-i18n="argVal"><code>v</code> (数値 / 文字列 / Decimal)</td>
+            <td><code>Decimal</code> / <span data-i18n="retNone">なし</span></td>
+            <td data-i18n="descEnergy">エネルギーの取得・クランプ付き代入・加減算およびクリアを実行。変更時は自動でUIを再描画。</td>
+        </tr>
+        <tr>
+            <td><code>getAntimatter() / setAntimatter(v) 等</code></td>
+            <td data-i18n="argNum"><code>v</code> (数値)</td>
+            <td>数値 / <span data-i18n="retNone">なし</span></td>
+            <td data-i18n="descAntimatter">反物質、タイムシャード、銀河ノードの各リソース管理。NaNや非数値を完全にブロック。</td>
+        </tr>
+    </table>
+
+    <h3 data-i18n="subSec2Title">■ ファクトリー・アップグレード・自動化・セッション系API</h3>
+    <table>
+        <tr>
+            <th data-i18n="thMethod">メソッド名</th>
+            <th data-i18n="thArgs">引数</th>
+            <th data-i18n="thReturn">戻り値</th>
+            <th data-i18n="thDesc">詳細仕様・エラーハンドリング</th>
+        </tr>
+        <tr>
+            <td><code>getFactoryCount(id) / setFactoryCount(id, v) / addFactoryCount(id, v)</code></td>
+            <td data-i18n="argIdVal"><code>id</code>, <code>v</code> (整数)</td>
+            <td>数値 / <span data-i18n="retNone">なし</span></td>
+            <td data-i18n="descFactory">配列境界チェック（<code>0 &lt;= id &lt; game.facCounts.length</code>）を通過した安全な操作。</td>
+        </tr>
+        <tr>
+            <td><code>setAllUpgradesToMax() / setAllAmUpgradesToMax() / setAllTlUpgradesToMax()</code></td>
+            <td data-i18n="argNone">なし</td>
+            <td data-i18n="retNone">なし</td>
+            <td data-i18n="descUpgMax">対応データベース（<code>DB_UPGRADES</code>等）の <code>max</code> プロパティを全スロットに一括適用。</td>
+        </tr>
+        <tr>
+            <td><code>setAutomationFactoryState(bool) 等</code></td>
+            <td data-i18n="argBool"><code>bool</code> (真偽値)</td>
+            <td data-i18n="retNone">なし</td>
+            <td data-i18n="descAuto">ファクトリー、アップグレード、反物質、転生の自動化フラグ（<code>autoFacEnabled</code> 等）を制御。</td>
+        </tr>
+    </table>
+
+    <h3 data-i18n="subSec3Title">■ 動的計算・予測・プレステージ・システム系API</h3>
+    <table>
+        <tr>
+            <th data-i18n="thMethod">メソッド名</th>
+            <th data-i18n="thArgs">引数</th>
+            <th data-i18n="thReturn">戻り値</th>
+            <th data-i18n="thDesc">詳細仕様・エラーハンドリング</th>
+        </tr>
+        <tr>
+            <td><code>getCalculatedCps() / getCalculatedClickPower() / getFutureEnergyEstimate(seconds)</code></td>
+            <td data-i18n="argSec"><code>seconds</code> (数値)</td>
+            <td><code>Decimal</code> / 数値</td>
+            <td data-i18n="descCalc">真のCPSやゲームスピードを加味した予測エネルギー量をミリ秒単位でシミュレーション。</td>
+        </tr>
+        <tr>
+            <td><code>executePrestigeAmShift(forcedGain) / executeSaveSerialization() / executeHardResetWipe()</code></td>
+            <td data-i18n="argForced"><code>forcedGain</code> (オプション)</td>
+            <td>各種 / <span data-i18n="retNone">なし</span></td>
+            <td data-i18n="descPrestige">プレステージ発動、手動セーブシリアライズ、および全データ初期化（ハードリセット）の実行。</td>
+        </tr>
+    </table>
+
+    <h3 data-i18n="subSec4Title">■ 限界値・計算精度制御API (完全新規拡張)</h3>
+    <table>
+        <tr>
+            <th data-i18n="thMethod">メソッド名</th>
+            <th data-i18n="thArgs">引数</th>
+            <th data-i18n="thReturn">戻り値</th>
+            <th data-i18n="thDesc">詳細仕様・エラーハンドリング</th>
+        </tr>
+        <tr>
+            <td><code>getEndingEnergyThreshold() / setEndingEnergyThreshold(v)</code></td>
+            <td data-i18n="argStrNum"><code>v</code> (文字列 / 数値)</td>
+            <td>文字列 / <span data-i18n="retNone">なし</span></td>
+            <td data-i18n="descThreshold">クリア条件の閾値を動的変更。長期トリアージやエンドレスMODの構築に必須。</td>
+        </tr>
+        <tr>
+            <td><code>getInfinityDecimalLimit() / setInfinityDecimalLimit(v)</code></td>
+            <td data-i18n="argStrNumDec"><code>v</code> (文字列 / 数値 / Decimal)</td>
+            <td>文字列 / <span data-i18n="retNone">なし</span></td>
+            <td data-i18n="descInfinity">ゲーム全体の最大限界値（Infinity上限）を書き換え、超巨大数値表現の拡張を許可。</td>
+        </tr>
+        <tr>
+            <td><code>getDecimalConfig() / setDecimalConfig(configObj)</code></td>
+            <td data-i18n="argObj"><code>configObj</code> (オブジェクト)</td>
+            <td>オブジェクト / <code>boolean</code></td>
+            <td data-i18n="descDecimal"><code>Decimal.set()</code>をラップ。<code>precision</code>（精度）や丸めモードを動的変更。</td>
+        </tr>
+    </table>
+
+    <h2 data-i18n="sec3Title">3. イベントフックシステム (Hooks) の拡張と詳細</h2>
+    <div class="section-box">
+        <p data-i18n="sec3Desc"><code>window.ModAPI.registerHook(hookName, callback)</code> を使用することで、コアロジックを改変せずに独自のリスナーを安全に登録できます。</p>
+        <h3 data-i18n="hookListTitle">サポートされているフック一覧</h3>
+        <ul>
+            <li><strong>onTick:</strong> <span data-i18n="hookTick">メインゲームループの1フレームごとに発火。</span></li>
+            <li><strong>onCoreClick:</strong> <span data-i18n="hookClick">プレイヤーが中央コアをクリックした瞬間に発火。</span></li>
+            <li><strong>onPrestigeAm / onPrestigeTl / onPrestigeGx:</strong> <span data-i18n="hookPrestige">各種プレステージ実行時に発火。</span></li>
+            <li><strong>onBuyFactory / onBuyUpgrade:</strong> <span data-i18n="hookBuy">施設やアップグレード購入時に発火。</span></li>
+            <li><strong>onSave:</strong> <span data-i18n="hookSave">セーブシリアライズ実行時に発火。</span></li>
+            <li><strong>onAchievement <span style="color:var(--color-energy);">(New)</span>:</strong> <span data-i18n="hookAchieve">実績達成時やアチーブメント解除トリガー時に発火。</span></li>
+        </ul>
+    </div>
+
+    <h2 data-i18n="sec4Title">4. 拡張APIを活用したプロフェッショナルMODの実装例</h2>
+    <div class="section-box">
+        <h3 data-i18n="codeBoxTitle">応用例: 精度チューニング & 無限エンドレス化オーバーライドMOD</h3>
+        <div class="code-block"><span class="code-comment">// 1. 計算精度の動的向上とInfinity上限の引き上げ</span>
+window.ModAPI.setDecimalConfig({
+    precision: <span class="code-keyword">50</span>, <span class="code-comment">// 精度を50桁に拡張</span>
+    rounding: <span class="code-keyword">4</span>    <span class="code-comment">// HALF_UP 丸めモード</span>
+});
+
+window.ModAPI.setInfinityDecimalLimit(<span class="code-string">"1e1000000"</span>); <span class="code-comment">// 上限を1e1,000,000に拡張</span>
+window.ModAPI.setEndingEnergyThreshold(<span class="code-string">"1e5000"</span>);     <span class="code-comment">// クリア条件を先送り</span>
+
+<span class="code-comment">// 2. 新規追加された onAchievement フックの利用例</span>
+window.ModAPI.registerHook(<span class="code-string">'onAchievement'</span>, (achievementId) => {
+    console.log(<span class="code-string">"[ProMod] Achievement unlocked! ID:"</span>, achievementId);
+    <span class="code-comment">// 達成ボーナスとしてタイムシャードを自動付与</span>
+    window.ModAPI.addTimeShards(<span class="code-keyword">100</span>);
+});
+
+<span class="code-comment">// 3. onTick によるカスタムCPSモニタリング</span>
+window.ModAPI.registerHook(<span class="code-string">'onTick'</span>, () => {
+    const cps = window.ModAPI.getCalculatedCps();
+    if (cps.gte(<span class="code-string">"1e100"</span>)) {
+        <span class="code-comment">// 爆発的生産フェーズに入った場合の自動最適化</span>
+        window.ModAPI.setAutomationFactoryState(<span class="code-keyword">true</span>);
+    }
+});
+
+console.log(<span class="code-string">"[ProMod] Precision and Limit override mod successfully loaded."</span>);</div>
+    </div>
+
+</div>
+
+<script>
+const translations = {
+    ja: {
+        backBtn: "◀ index.html に戻る",
+        title: "Infinity Matrix Omega - Complete ModAPI Technical Reference",
+        subtitle: "プロフェッショナルMOD開発者のための全エンドポイント、限界値・計算精度制御システム、およびイベントフック完全拡張リファレンス",
+        calloutText: "<strong>アーキテクチャ概要:</strong> <code>window.ModAPI</code> はゲームのメインスレッドおよびグローバルスコープ（<code>game</code>オブジェクト、各種計算関数、<code>Decimal</code>コンテキスト）と完全に同期しています。新規追加された限界値（Threshold）および精度管理（Decimal Config）APIにより、極限の数値シミュレーションやエンドレスモード拡張が完全にサポートされます。",
+        sec1Title: "1. 内部データ構造・型安全性と新規拡張モジュール",
+        sec1Desc: "本システムでは、肥大化する数値を扱うために <code>decimal.js</code>（ラップ関数 <code>D()</code>）を採用し、状態変化のたびに自動的に <code>refreshUI()</code> がコールされます。",
+        sec1Li1Head: "エネルギー・限界値管理 (<code>currentEnergyThreshold</code> / <code>infinityDecimal</code>):",
+        sec1Li1Desc: "ゲームの勝利条件やオーバーフロー上限を動的に変更するためのステートが拡張されました。文字列・数値・Decimalオブジェクトのいずれも安全にバリデーションされます。",
+        sec1Li2Head: "計算精度制御 (<code>Decimal.set()</code> ラッパー):",
+        sec1Li2Desc: "<code>precision</code>, <code>rounding</code>, <code>toExpNeg</code>, <code>toExpPos</code> などの小数・指数演算パラメータを外部から動的にチューニング可能です。",
+        sec2Title: "2. 全エンドポイント詳細リファレンス",
+        subSec1Title: "■ 資源管理・操作系API",
+        subSec2Title: "■ ファクトリー・アップグレード・自動化・セッション系API",
+        subSec3Title: "■ 動的計算・予測・プレステージ・システム系API",
+        subSec4Title: "■ 限界値・計算精度制御API (完全新規拡張)",
+        thMethod: "メソッド名",
+        thArgs: "引数",
+        thReturn: "戻り値",
+        thDesc: "詳細仕様・エラーハンドリング",
+        argNone: "なし",
+        retNone: "なし",
+        argVal: "v (数値 / 文字列 / Decimal)",
+        argNum: "v (数値)",
+        argIdVal: "id, v (整数)",
+        argBool: "bool (真偽値)",
+        argSec: "seconds (数値)",
+        argForced: "forcedGain (オプション)",
+        argStrNum: "v (文字列 / 数値)",
+        argStrNumDec: "v (文字列 / 数値 / Decimal)",
+        argObj: "configObj (オブジェクト)",
+        descEnergy: "エネルギーの取得・クランプ付き代入・加減算およびクリアを実行。変更時は自動でUIを再描画。",
+        descAntimatter: "反物質、タイムシャード、銀河ノードの各リソース管理。NaNや非数値を完全にブロック。",
+        descFactory: "配列境界チェック（<code>0 &lt;= id &lt; game.facCounts.length</code>）を通過した安全な操作。",
+        descUpgMax: "対応データベース（<code>DB_UPGRADES</code>等）の <code>max</code> プロパティを全スロットに一括適用。",
+        descAuto: "ファクトリー、アップグレード、反物質、転生の自動化フラグ（<code>autoFacEnabled</code> 等）を制御。",
+        descCalc: "真のCPSやゲームスピードを加味した予測エネルギー量をミリ秒単位でシミュレーション。",
+        descPrestige: "プレステージ発動、手動セーブシリアライズ、および全データ初期化（ハードリセット）の実行。",
+        descThreshold: "クリア条件の閾値を動的変更。長期トリアージやエンドレスMODの構築に必須。",
+        descInfinity: "ゲーム全体の最大限界値（Infinity上限）を書き換え、超巨大数値表現の拡張を許可。",
+        descDecimal: "<code>Decimal.set()</code>をラップ。<code>precision</code>（精度）や丸めモードを動的変更。",
+        sec3Title: "3. イベントフックシステム (Hooks) の拡張と詳細",
+        sec3Desc: "<code>window.ModAPI.registerHook(hookName, callback)</code> を使用することで、コアロジックを改変せずに独自のリスナーを安全に登録できます。",
+        hookListTitle: "サポートされているフック一覧",
+        hookTick: "メインゲームループの1フレームごとに発火。",
+        hookClick: "プレイヤーが中央コアをクリックした瞬間に発火。",
+        hookPrestige: "各種プレステージ実行時に発火。",
+        hookBuy: "施設やアップグレード購入時に発火。",
+        hookSave: "セーブシリアライズ実行時に発火。",
+        hookAchieve: "実績達成時やアチーブメント解除トリガー時に発火。",
+        sec4Title: "4. 拡張APIを活用したプロフェッショナルMODの実装例",
+        codeBoxTitle: "応用例: 精度チューニング & 無限エンドレス化オーバーライドMOD"
+    },
+    en: {
+        backBtn: "◀ Back to index.html",
+        title: "Infinity Matrix Omega - Complete ModAPI Technical Reference",
+        subtitle: "Full endpoint, limit & precision control system, and advanced event hook reference for professional modders",
+        calloutText: "<strong>Architecture Overview:</strong> <code>window.ModAPI</code> is fully synchronized with the game's main thread and global scope (<code>game</code> object, calculation functions, <code>Decimal</code> context). Newly added limit (Threshold) and precision management (Decimal Config) APIs fully support extreme numerical simulations and endless mode extensions.",
+        sec1Title: "1. Internal Data Structures, Type Safety & New Extension Modules",
+        sec1Desc: "This system employs <code>decimal.js</code> (wrapped via <code>D()</code>) to handle scaling numbers, automatically triggering <code>refreshUI()</code> on state changes.",
+        sec1Li1Head: "Energy & Limit Management (<code>currentEnergyThreshold</code> / <code>infinityDecimal</code>):",
+        sec1Li1Desc: "States for dynamically altering win conditions or overflow caps have been expanded. Strings, numbers, and Decimal objects are safely validated.",
+        sec1Li2Head: "Calculation Precision Control (<code>Decimal.set()</code> Wrapper):",
+        sec1Li2Desc: "Allows external dynamic tuning of decimal and exponential parameters such as <code>precision</code>, <code>rounding</code>, <code>toExpNeg</code>, and <code>toExpPos</code>.",
+        sec2Title: "2. Full Endpoint Detailed Reference",
+        subSec1Title: "■ Resource Management & Operation API",
+        subSec2Title: "■ Factory, Upgrade, Automation & Session API",
+        subSec3Title: "■ Dynamic Calculation, Prediction, Prestige & System API",
+        subSec4Title: "■ Limit & Calculation Precision Control API (New Extension)",
+        thMethod: "Method Name",
+        thArgs: "Arguments",
+        thReturn: "Return Value",
+        thDesc: "Detailed Specs & Error Handling",
+        argNone: "None",
+        retNone: "None",
+        argVal: "v (Number / String / Decimal)",
+        argNum: "v (Number)",
+        argIdVal: "id, v (Integer)",
+        argBool: "bool (Boolean)",
+        argSec: "seconds (Number)",
+        argForced: "forcedGain (Optional)",
+        argStrNum: "v (String / Number)",
+        argStrNumDec: "v (String / Number / Decimal)",
+        argObj: "configObj (Object)",
+        descEnergy: "Retrieves, clamps/assigns, adds/subtracts, or clears energy. Automatically re-renders UI on changes.",
+        descAntimatter: "Manages antimatter, time shards, and galaxy nodes. Completely blocks NaN and non-numbers.",
+        descFactory: "Safe operations passing array boundary checks (<code>0 &lt;= id &lt; game.facCounts.length</code>).",
+        descUpgMax: "Applies <code>max</code> property from corresponding databases (e.g., <code>DB_UPGRADES</code>) to all slots.",
+        descAuto: "Controls automation flags for factories, upgrades, antimatter, and prestiges (<code>autoFacEnabled</code>, etc.).",
+        descCalc: "Simulates true CPS and game speed adjusted projected energy in millisecond precision.",
+        descPrestige: "Executes prestige shifts, manual save serialization, and hard reset data wipes.",
+        descThreshold: "Dynamically overrides clear-condition thresholds. Essential for long triage or endless mods.",
+        descInfinity: "Rewrites the global max limit (Infinity cap), permitting ultra-large numeric expressions.",
+        descDecimal: "Wraps <code>Decimal.set()</code>. Dynamically alters <code>precision</code> and rounding modes.",
+        sec3Title: "3. Event Hook System (Hooks) Expansion & Details",
+        sec3Desc: "Using <code>window.ModAPI.registerHook(hookName, callback)</code>, you can securely register custom listeners without tampering with core logic.",
+        hookListTitle: "Supported Hooks",
+        hookTick: "Fired every frame of the main game loop.",
+        hookClick: "Fired the moment the player clicks the central core.",
+        hookPrestige: "Fired upon executing various prestige types.",
+        hookBuy: "Fired when purchasing facilities or upgrades.",
+        hookSave: "Fired during save serialization execution.",
+        hookAchieve: "Fired upon unlocking achievements or achievement triggers.",
+        sec4Title: "4. Professional Mod Implementation Examples Using Extended APIs",
+        codeBoxTitle: "Example: Precision Tuning & Infinite Endless Override Mod"
+    },
+    cn: {
+        backBtn: "◀ 返回 index.html",
+        title: "Infinity Matrix Omega - 完全版 ModAPI 技术参考手册",
+        subtitle: "面向专业 Mod 開発者的全端点、极限值与计算精度控制系统、以及事件钩子完全扩展参考指南",
+        calloutText: "<strong>架构概述:</strong> <code>window.ModAPI</code> 与游戏主线程及全局作用域（<code>game</code> 对象、计算函数、<code>Decimal</code> 上下文）完全同步。新增的极限值（Threshold）与精度管理（Decimal Config）API 完美支持极限数值模拟与无尽模式扩展。",
+        sec1Title: "1. 内部数据结构、类型安全性与新增扩展模块",
+        sec1Desc: "本项目采用 <code>decimal.js</code>（通过包装函数 <code>D()</code>）来处理超大数值，状态变更时会自动触发 <code>refreshUI()</code>。",
+        sec1Li1Head: "能量与极限值管理 (<code>currentEnergyThreshold</code> / <code>infinityDecimal</code>):",
+        sec1Li1Desc: "扩展了动态修改胜利条件或溢出上限的状态。字符串、数字和 Decimal 对象均经过安全验证。",
+        sec1Li2Head: "计算精度控制 (<code>Decimal.set()</code> 包装器):",
+        sec1Li2Desc: "可从外部动态调整 <code>precision</code>、<code>rounding</code>、<code>toExpNeg</code>、<code>toExpPos</code> 等小数与指数运算参数。",
+        sec2Title: "2. 全端点详细参考指南",
+        subSec1Title: "■ 资源管理与操作 API",
+        subSec2Title: "■ 工厂、升级、自动化与会话 API",
+        subSec3Title: "■ 动态计算、预测、转生与系统 API",
+        subSec4Title: "■ 极限值与计算精度控制 API (全新扩展)",
+        thMethod: "方法名称",
+        thArgs: "参数",
+        thReturn: "返回值",
+        thDesc: "详细规范与错误处理",
+        argNone: "无",
+        retNone: "无",
+        argVal: "v (数字 / 字符串 / Decimal)",
+        argNum: "v (数字)",
+        argIdVal: "id, v (整数)",
+        argBool: "bool (布尔值)",
+        argSec: "seconds (数字)",
+        argForced: "forcedGain (可选)",
+        argStrNum: "v (字符串 / 数字)",
+        argStrNumDec: "v (字符串 / 数字 / Decimal)",
+        argObj: "configObj (对象)",
+        descEnergy: "执行能量的获取、夹逼赋值、加减运算及清除。变更时自动刷新界面。",
+        descAntimatter: "管理反物质、时间碎片与星系节点。彻底拦截 NaN 与非数字。",
+        descFactory: "通过边界检查（<code>0 &lt;= id &lt; game.facCounts.length</code>）的安全操作。",
+        descUpgMax: "将对应数据库（如 <code>DB_UPGRADES</code>）的 <code>max</code> 属性批量应用至所有槽位。",
+        descAuto: "控制工厂、升级、反物质及转生的自动化标志（<code>autoFacEnabled</code> 等）。",
+        descCalc: "模拟计入真实 CPS 与游戏速度的毫秒级预计能量。",
+        descPrestige: "执行转生、手动存档序列化及全数据重置（硬重置）。",
+        descThreshold: "动态覆盖通关条件阈值。对长期放置或无尽 MOD 搭建至关重要。",
+        descInfinity: "改写全局最大极限值（Infinity 上限），允许超大数值表现扩展。",
+        descDecimal: "封装 <code>Decimal.set()</code>。动态调整精度与舍入模式。",
+        sec3Title: "3. 事件钩子系统 (Hooks) 的扩展与详情",
+        sec3Desc: "使用 <code>window.ModAPI.registerHook(hookName, callback)</code> 可以在不修改核心逻辑的前提下安全注册自定义监听器。",
+        hookListTitle: "支持的钩子列表",
+        hookTick: "主游戏循环每帧触发。",
+        hookClick: "玩家点击中央核心瞬间触发。",
+        hookPrestige: "执行各类转生时触发。",
+        hookBuy: "购买建筑或升级时触发。",
+        hookSave: "执行存档序列化时触发。",
+        hookAchieve: "达成成就或解锁成就触发器时触发。",
+        sec4Title: "4. 利用扩展 API 的专业 Mod 实现示例",
+        codeBoxTitle: "应用示例: 精度调优与无限无尽化覆盖 Mod"
+    },
+    kr: {
+        backBtn: "◀ index.html로 돌아가기",
+        title: "Infinity Matrix Omega - 완전판 ModAPI 기술 명세서",
+        subtitle: "전문 모드 개발자를 위한 전체 엔드포인트, 한계값·계산 정밀도 제어 시스템 및 이벤트 훅 완전 확장 참조 가이드",
+        calloutText: "<strong>아키텍처 개요:</strong> <code>window.ModAPI</code>는 게임의 메인 스레드 및 전역 스코프(<code>game</code> 객체, 계산 함수, <code>Decimal</code> 컨텍스트)와 완벽히 동기화됩니다. 새로 추가된 한계값(Threshold) 및 정밀도 관리(Decimal Config) API를 통해 극한의 수치 시뮬레이션 및 무단 무한 모드 확장이 완전히 지원됩니다.",
+        sec1Title: "1. 내부 데이터 구조·타입 안전성 및 신규 확장 모듈",
+        sec1Desc: "본 시스템은 거대 숫자를 다루기 위해 <code>decimal.js</code>(랩 함수 <code>D()</code>)를 채택하고 있으며, 상태 변화 시 자동으로 <code>refreshUI()</code>가 호출됩니다.",
+        sec1Li1Head: "에너지 및 한계값 관리 (<code>currentEnergyThreshold</code> / <code>infinityDecimal</code>):",
+        sec1Li1Desc: "게임의 클리어 조건이나 오버플로우 상한을 동적으로 변경하기 위한 상태가 확장되었습니다. 문자열, 숫자, Decimal 객체 모두 안전하게 검증됩니다.",
+        sec1Li2Head: "계산 정밀도 제어 (<code>Decimal.set()</code> 래퍼):",
+        sec1Li2Desc: "<code>precision</code>, <code>rounding</code>, <code>toExpNeg</code>, <code>toExpPos</code> 등의 소수 및 지수 연산 파라미터를 외부에서 동적으로 튜닝할 수 있습니다.",
+        sec2Title: "2. 전체 엔드포인트 상세 레퍼런스",
+        subSec1Title: "■ 자원 관리 및 조작 API",
+        subSec2Title: "■ 팩토리, 업그레이드, 자동화 및 세션 API",
+        subSec3Title: "■ 동적 계산, 예측, 프레스티지 및 시스템 API",
+        subSec4Title: "■ 한계값 및 계산 정밀도 제어 API (신규 확장)",
+        thMethod: "메서드명",
+        thArgs: "인수",
+        thReturn: "반환값",
+        thDesc: "상세 사양 및 에러 핸들링",
+        argNone: "없음",
+        retNone: "없음",
+        argVal: "v (숫자 / 문자열 / Decimal)",
+        argNum: "v (숫자)",
+        argIdVal: "id, v (정수)",
+        argBool: "bool (불리언)",
+        argSec: "seconds (숫자)",
+        argForced: "forcedGain (선택)",
+        argStrNum: "v (문자열 / 숫자)",
+        argStrNumDec: "v (문자열 / 숫자 / Decimal)",
+        argObj: "configObj (객체)",
+        descEnergy: "에너지 취득, 클램핑 대입, 가감산 및 클리어 실행. 변경 시 자동으로 UI 재렌더링.",
+        descAntimatter: "반물질, 타임 샤드, 갤럭시 노드 리소스 관리. NaN 및 비숫자를 완벽히 차단.",
+        descFactory: "배열 경계 검사(<code>0 &lt;= id &lt; game.facCounts.length</code>)를 통과한 안전한 조작.",
+        descUpgMax: "대응 데이터베이스(<code>DB_UPGRADES</code> 등)의 <code>max</code> 속성을 모든 슬롯에 일괄 적용.",
+        descAuto: "팩토리, 업그레이드, 반물질, 프레스티지 자동화 플래그(<code>autoFacEnabled</code> 등) 제어.",
+        descCalc: "진정한 CPS 및 게임 속도를 반영한 밀리초 단위 예상 에너지 시뮬레이션.",
+        descPrestige: "프레스티지 실행, 수동 세이브 직렬화 및 전체 데이터 초기화(하드 리셋) 실행.",
+        descThreshold: "클리어 조건 한계값을 동적 오버라이드. 장기 플레이나 무한 모드 구축에 필수.",
+        descInfinity: "게임 전체의 최대 한계값(Infinity 상한)을 재작성하여 초거대 수치 표현 확장 허용.",
+        descDecimal: "<code>Decimal.set()</code> 래핑. <code>precision</code>(정밀도) 및 반올림 모드 동적 변경.",
+        sec3Title: "3. 이벤트 훅 시스템 (Hooks) 확장 및 상세",
+        sec3Desc: "<code>window.ModAPI.registerHook(hookName, callback)</code>을 사용하여 코어 로직을 수정하지 않고 독자적인 리스너를 안전하게 등록할 수 있습니다.",
+        hookListTitle: "지원되는 훅 목록",
+        hookTick: "메인 게임 루프의 1프레임마다 발생.",
+        hookClick: "플레이어가 중앙 코어를 클릭하는 순간 발생.",
+        hookPrestige: "각종 프레스티지 실행 시 발생.",
+        hookBuy: "건물 또는 업그레이드 구매 시 발생.",
+        hookSave: "세이브 직렬화 실행 시 발생.",
+        hookAchieve: "업적 달성 또는 업적 해제 트리거 시 발생.",
+        sec4Title: "4. 확장 API를 활용한 프로フェッショナル 모드 구현 예시",
+        codeBoxTitle: "응용 예시: 정밀도 튜닝 & 무한 엔드리스 오버라이드 모드"
+    }
+};
+
+function changeLanguage(lang) {
+    const dict = translations[lang] || translations.ja;
+    document.getElementById('htmlRoot').setAttribute('lang', lang);
+    
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+            el.innerHTML = dict[key];
+        }
+    });
+}
+</script>
+
+</body>
+</html>
