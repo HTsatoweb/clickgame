@@ -271,7 +271,7 @@
   function setupControlDock(){
     if($('omegaControlDock'))return;
     var dock=document.createElement('aside');dock.id='omegaControlDock';dock.className='omega-control-dock';dock.setAttribute('aria-label','OMEGAコントロール');
-    dock.innerHTML='<div class="ocd-body" id="ocdBody" hidden></div><button type="button" class="ocd-toggle" id="ocdToggle" aria-expanded="false" aria-controls="ocdBody"><span class="ocd-glyph">Ω</span><span class="ocd-label"><strong>OMEGA CONTROL</strong><small>PATH · SYSTEMS · SETTINGS</small></span><span class="ocd-chevron" aria-hidden="true">⌃</span></button>';
+    dock.innerHTML='<div class="ocd-body" id="ocdBody" hidden></div><button type="button" class="ocd-toggle" id="ocdToggle" aria-expanded="false" aria-controls="ocdBody"><span class="ocd-glyph">Ω</span><span class="ocd-label"><strong>OMEGA CONTROL</strong><small>GAME · SYSTEMS · PROGRESS</small></span></button>';
     document.body.appendChild(dock);
     var body=$('ocdBody'),toggle=$('ocdToggle');
     // Move the existing launchers without cloning them, so every original handler and ID survives.

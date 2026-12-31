@@ -1,0 +1,37 @@
+INFINITY MATRIX OMEGA — Seasonal UI / Progression Update v2
+Date: 2026-12-31
+
+SCOPE
+- KNclickgame.html is excluded and remains byte-for-byte unchanged.
+- Seasonal UI is included on MZclickgame.html, index.html, download.html, gamerule.html and ending.html.
+
+SEASONAL WORLD v2
+- New Year is fully active every year from January 1 through January 7.
+- December is Christmas-themed; December 25–31 gradually blends Christmas into New Year.
+- January 8–14 gradually blends New Year back into winter.
+- Spring / summer / autumn / winter boundaries blend continuously across the ten days before and after each seasonal boundary.
+- Blend calculation includes the time of day and refreshes every 30 seconds, avoiding a visible once-per-day jump.
+- Seasonal palettes now affect the page background, MZ three-column shell, cards, tab bars, buttons, feature panels, and the core click button.
+- Seasonal button ornaments: spring sprouts, summer sun, autumn leaves, winter snowflakes, Christmas trees, New Year decorations.
+- Background ambience: spring petals and grass, summer sea glints / wave lines / heat shimmer, autumn leaves, winter snow, Christmas lights, New Year sparkles.
+- Reduced-motion preferences and low-render settings lower the animation count / opacity.
+- Theme is applied even if canvas rendering is unavailable.
+
+MZ UI CONSOLIDATION
+- OMEGA PATH, OMEGA SYSTEMS, MEGA HUB, COSMIC LAB, FEATURE HUB and the mini-game launcher are moved into the single OMEGA CONTROL drawer.
+- Original launcher elements are moved (not cloned), preserving their existing handlers and IDs.
+- The extra chevron marker has been removed.
+- Diagnostics stays accessible inside the same control drawer.
+- Mobile positioning keeps the performance dock away from the bottom-right control drawer.
+
+PROGRESSION
+- Retains the existing 500 additional MZ milestones, progress archive, seasonal missions and medal progression.
+- Existing main game save format and save keys are not replaced by this UI update.
+
+VALIDATION
+- `node --check` passed for every JavaScript file under js/.
+- Extracted runtime CSS templates passed CSS parsing.
+- All local script / stylesheet / image references in the HTML pages resolve.
+- Seasonal date samples verified for New Year, all seasonal boundaries, Christmas and the Jan 8–14 transition.
+- KNclickgame.html SHA-256 matches the original project archive.
+- Headless Chromium could not launch reliably in this execution environment (it also timed out on about:blank), so final pixel-level visual inspection was not possible here.

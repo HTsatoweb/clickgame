@@ -346,7 +346,7 @@
     setupGoalHud();
     setupDiagnosticButton();
     var dockSubtitle = $('ocdToggle') && $('ocdToggle').querySelector('.ocd-label small');
-    if (dockSubtitle) dockSubtitle.textContent = 'PATH · SYSTEMS · DIAGNOSTICS';
+    if (dockSubtitle) dockSubtitle.textContent = 'GAME · SYSTEMS · PROGRESS';
     makeDiagnosticPanel();
     hookModalFocus();
     updateGoalHud(true);

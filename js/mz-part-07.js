@@ -4355,6 +4355,12 @@ if (typeof game !== "undefined") {
 }
 
 function checkAchievements() {
+  // The shared progression archive replaces the legacy one-toast-per-achievement
+  // loop so large save files do not produce hundreds of simultaneous notifications.
+  if (typeof window.checkAchievements === "function" && window.checkAchievements !== checkAchievements) {
+    window.checkAchievements();
+    return;
+  }
   if (typeof DB_ACHIEVEMENTS === "undefined" || typeof game === "undefined") return;
   
   DB_ACHIEVEMENTS.forEach(ach => {
