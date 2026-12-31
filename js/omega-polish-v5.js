@@ -322,7 +322,7 @@
     if (!body || $('ov5DiagnosticsButton')) return;
     var b = document.createElement('button');
     b.type = 'button'; b.id = 'ov5DiagnosticsButton';
-    b.innerHTML = '<span>🧰 UI / 機能セルフチェック</span><small>SELF TEST ↗</small>';
+    b.innerHTML = '<span>🧰 UI / 機能セルフチェック</span><small>SELF TEST</small>';
     b.addEventListener('click', openDiagnostics);
     body.appendChild(b);
   }
@@ -350,7 +350,7 @@
     makeDiagnosticPanel();
     hookModalFocus();
     updateGoalHud(true);
-    window.setInterval(function () { updateGoalHud(false); }, 500);
+    window.setInterval(function () { updateGoalHud(false); }, 1000);
     // Rebuild UI enhancements if another system replaces a parent node during a reset.
     window.addEventListener('pageshow', function () {
       setupGoalHud(); setupDiagnosticButton(); hookModalFocus(); updateGoalHud(true);

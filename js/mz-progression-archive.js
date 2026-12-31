@@ -257,6 +257,9 @@
       #omegaControlDock .ocd-body>#mqsLauncher,#omegaControlDock .ocd-body>#mz500Launcher,#omegaControlDock .ocd-body>#dopaArcadeBtn{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:38px!important;height:auto!important;margin:0!important;padding:9px 11px!important;border:1px solid rgba(var(--season-accent-rgb,103,232,249),.48)!important;border-radius:10px!important;background:linear-gradient(115deg,rgba(var(--season-rgb,28,119,170),.28),rgba(13,31,49,.96))!important;color:#eafaff!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 3px 12px rgba(0,0,0,.22)!important;text-align:left!important;font:800 11px/1.35 system-ui,sans-serif!important;white-space:normal!important;cursor:pointer!important}
       #omegaControlDock .ocd-body>#mqsLauncher:hover,#omegaControlDock .ocd-body>#mz500Launcher:hover,#omegaControlDock .ocd-body>#dopaArcadeBtn:hover{filter:brightness(1.16)!important;border-color:var(--season-accent,#67e8f9)!important}
       #omegaControlDock .ocd-body>#megaHUD{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:none!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:5px!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important}
+      #omegaControlDock .ocd-body>#omegaWorldToolsButton{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:36px!important;margin:0!important;border-radius:9px!important;background:linear-gradient(115deg,rgba(var(--season-rgb,28,119,170),.32),rgba(13,31,49,.96))!important;color:#eafaff!important;font:800 11px/1.2 system-ui,sans-serif!important;}
+      #omegaControlDock .ocd-body>#neonDock{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:none!important;max-height:min(42vh,330px)!important;margin:0!important;overflow:hidden!important;border-radius:10px!important;box-shadow:inset 0 0 0 1px rgba(var(--season-accent-rgb,103,232,249),.2)!important;}
+      #omegaControlDock .ocd-body>#neonDock .nd-body{max-height:min(34vh,260px)!important;}
       #omegaControlDock .ocd-body>#megaHUD .mh-chip{flex:1 1 70px!important;padding:5px 7px!important;text-align:center!important;font-size:9px!important;border-radius:8px!important;white-space:nowrap!important}
       #omegaControlDock .ocd-body>#megaHUD #megaOpen{flex:1 1 100%!important;min-height:38px!important;padding:8px 10px!important;text-align:left!important;font-size:11px!important}
       #neonDock{bottom:max(10px,env(safe-area-inset-bottom))!important;left:max(10px,env(safe-area-inset-left))!important;max-width:min(205px,36vw)!important}
@@ -278,7 +281,7 @@
       document.addEventListener('pointerdown',function(e){if(!dock.contains(e.target)&&dock.classList.contains('open')){dock.classList.remove('open');panel.hidden=true;toggle.setAttribute('aria-expanded','false');}},true);
     }
     var body=dock.querySelector('#ocdBody');if(!body)return;
-    var ids=['omega1000Launcher','oxLauncher','megaHUD','mqsLauncher','mz500Launcher','dopaArcadeBtn'];
+    var ids=['omegaWorldToolsButton','omega1000Launcher','oxLauncher','megaHUD','mqsLauncher','mz500Launcher','dopaArcadeBtn','neonDock'];
     function move(){
       ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.parentNode!==body){body.appendChild(el);el.setAttribute('data-omega-hub-item','true');}});
       var oldRail=document.getElementById('omegaFeatureRail');
@@ -308,7 +311,7 @@
     window.checkAchievements=checkAndSync;
     window.renderAchievementsList=renderAchievements;
     checkAndSync();renderAchievements();renderPass();
-    if(!window.__MZ_PROGRESS_SYNC_TIMER){window.__MZ_PROGRESS_SYNC_TIMER=setInterval(function(){try{checkAndSync();renderPass();var tab=document.getElementById('tab-ach');if(tab&&tab.classList.contains('active'))renderAchievements();}catch(e){}},4000);}
+    if(!window.__MZ_PROGRESS_SYNC_TIMER){window.__MZ_PROGRESS_SYNC_TIMER=setInterval(function(){try{renderPass();var tab=document.getElementById('tab-ach');if(tab&&tab.classList.contains('active'))renderAchievements();}catch(e){}},7000);}
     window.addEventListener('omega:seasonchange',function(){try{loadPassState(getGame());renderPass();}catch(e){}});
     // Keep the progress sidecar fresh without rewriting the user's main game save.
     setInterval(function(){try{if(passState)savePassState();}catch(e){}},30000);

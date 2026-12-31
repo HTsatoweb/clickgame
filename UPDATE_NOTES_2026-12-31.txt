@@ -1,37 +1,52 @@
-INFINITY MATRIX OMEGA — Seasonal UI / Progression Update v2
-Date: 2026-12-31
+INFINITY MATRIX / CLICKGAME — Seasonal World & Comfort Update v3
+Build date: 2026-12-31 (JST)
 
-SCOPE
-- KNclickgame.html is excluded and remains byte-for-byte unchanged.
-- Seasonal UI is included on MZclickgame.html, index.html, download.html, gamerule.html and ending.html.
+Scope
+- Updated every supplied page except KNclickgame.html.
+- KNclickgame.html is included byte-for-byte unchanged.
+- Existing main game save format, main save key, MZ 500-milestone archive, and existing MOD runtime API remain in place.
 
-SEASONAL WORLD v2
-- New Year is fully active every year from January 1 through January 7.
-- December is Christmas-themed; December 25–31 gradually blends Christmas into New Year.
-- January 8–14 gradually blends New Year back into winter.
-- Spring / summer / autumn / winter boundaries blend continuously across the ten days before and after each seasonal boundary.
-- Blend calculation includes the time of day and refreshes every 30 seconds, avoiding a visible once-per-day jump.
-- Seasonal palettes now affect the page background, MZ three-column shell, cards, tab bars, buttons, feature panels, and the core click button.
-- Seasonal button ornaments: spring sprouts, summer sun, autumn leaves, winter snowflakes, Christmas trees, New Year decorations.
-- Background ambience: spring petals and grass, summer sea glints / wave lines / heat shimmer, autumn leaves, winter snow, Christmas lights, New Year sparkles.
-- Reduced-motion preferences and low-render settings lower the animation count / opacity.
-- Theme is applied even if canvas rendering is unavailable.
+1) New Year moment event
+- Uses the browser/device local calendar.
+- On December 31 at 23:59:50, shows a 10-second countdown when the page is open.
+- At January 1 00:00, fires a New Year celebration: fireworks, gold/confetti accents, and a dismissible Happy New Year banner.
+- If the page is opened during January 1, the celebration is shown on first visit that year as a catch-up welcome.
+- The celebration is shown once per year per page path in the same browser storage; it does not replay on every refresh.
+- January 1–7 use the full New Year theme. January 8–14 blend from New Year back to winter.
 
-MZ UI CONSOLIDATION
-- OMEGA PATH, OMEGA SYSTEMS, MEGA HUB, COSMIC LAB, FEATURE HUB and the mini-game launcher are moved into the single OMEGA CONTROL drawer.
-- Original launcher elements are moved (not cloned), preserving their existing handlers and IDs.
-- The extra chevron marker has been removed.
-- Diagnostics stays accessible inside the same control drawer.
-- Mobile positioning keeps the performance dock away from the bottom-right control drawer.
+2) Seasonal world
+- Spring, summer, autumn, winter, Christmas, and New Year palettes cover the project pages that load the shared seasonal module.
+- Seasonal blends interpolate throughout the boundary window instead of hard-switching at midnight.
+- The blended palette reaches page backgrounds, MZ columns/cards, progress archive cards, tabs, buttons, borders, and the central click core.
+- Button ornaments and subtle surface treatments change with the season: spring sprouts, summer wave accents, autumn leaves, winter snow caps, Christmas lights, and New Year gold.
+- Seasonal updates run once per minute; button decoration is limited to initial/transition scans and newly inserted button subtrees.
 
-PROGRESSION
-- Retains the existing 500 additional MZ milestones, progress archive, seasonal missions and medal progression.
-- Existing main game save format and save keys are not replaced by this UI update.
+3) Comfortable UI modes
+- Standard: normal ambience and game visuals.
+- Comfort: fewer ambient particles, lower visual intensity, less expensive backdrop effects, and larger tap targets.
+- Focus: pauses seasonal ambience, suppresses cosmetic Neon Engine effects, and reduces decorative glow/animation.
+- Selected mode persists in local browser storage and is restored on the next visit.
+- A compact WORLD TOOLS entry exposes the modes and MOD code vault. On MZ it is moved into OMEGA CONTROL; other non-KN pages expose it beside the season badge.
 
-VALIDATION
-- `node --check` passed for every JavaScript file under js/.
-- Extracted runtime CSS templates passed CSS parsing.
-- All local script / stylesheet / image references in the HTML pages resolve.
-- Seasonal date samples verified for New Year, all seasonal boundaries, Christmas and the Jan 8–14 transition.
-- KNclickgame.html SHA-256 matches the original project archive.
-- Headless Chromium could not launch reliably in this execution environment (it also timed out on about:blank), so final pixel-level visual inspection was not possible here.
+4) MOD code vault
+- Save named JavaScript MOD/loading snippets with notes.
+- Search saved snippets; copy them; load them into the existing MZ MOD textarea when available.
+- Import/export a JSON backup.
+- Snippets are stored locally in the browser and are never automatically executed by the vault. Review a snippet before applying it through the existing MOD loader.
+
+5) MZ UI consolidation and performance
+- The NEON ENGINE dock is moved into OMEGA CONTROL instead of floating separately.
+- OMEGA PATH, OMEGA SYSTEMS, MEGA HUB, COSMIC LAB, FEATURE HUB, mini-arcade entry, diagnostics, UI modes, and the NEON ENGINE dock are grouped in the same launcher panel.
+- Removed the decorative arrow from the diagnostics row.
+- Main simulation work is capped at 30 Hz while preserving elapsed-time-based resource production and automation.
+- Removed redundant full achievement scans from the secondary 4-second progress timer; the core loop remains the achievement-check owner.
+- The achievement fallback timer only checks while the primary loop is unavailable.
+- Reduced redundant HUD/face-color polling and made the visual energy poller a low-frequency fallback.
+- Seasonal canvas rendering uses adaptive 28/18/12 FPS modes and fewer particles; it stops scheduling frames while the page is hidden or Focus mode is active.
+
+Validation performed
+- Node syntax check passed for all 36 JavaScript files.
+- All local script references in the supplied HTML pages resolve.
+- Season-date tests passed for Jan 1, Jan 7, Jan 8, Mar 1/11, Jun 1, Sep 1, Dec 1, and Dec 31.
+- KNclickgame.html SHA-256 was compared against the original supplied project and remained unchanged.
+- A full Chromium visual smoke test could not be completed in this environment because the headless browser did not exit/dump the DOM before timeout. Therefore final visual verification on the target browser remains recommended.

@@ -499,9 +499,12 @@ body {
 }
 .mod-control-bar {
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
   justify-content: space-between;
   margin-top: 4px;
 }
+.mod-control-bar .btn-utility { flex: 1 1 92px; min-width: 0; white-space: nowrap; }
 
 .log-stream-box {
   height: 130px;
@@ -1913,6 +1916,7 @@ html,body{background:#010108;}
       <input type="file" id="modFileSelector" accept=".js" style="display:none;" onchange="loadModFromFile(event)">
       <button class="btn-utility" onclick="document.getElementById('modFileSelector').click()">JSファイル選択</button>
       <button class="btn-utility" style="color:var(--color-energy); border-color:var(--color-energy);" onclick="loadModFromTextarea()">MODを適用</button>
+      <button class="btn-utility" onclick="window.OMEGASeasonal && window.OMEGASeasonal.openTools()">コード保管庫</button>
     </div>
   </div>
 

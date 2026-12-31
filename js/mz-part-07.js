@@ -3917,6 +3917,13 @@ function executeCoreGameTick(currentTimestamp) {
     setTimeout(function(){ requestAnimationFrame(executeCoreGameTick); }, 250);
     return;
   }
+  // A 30 Hz simulation cadence preserves time-based production while avoiding redundant 60–240 Hz work.
+  const minimumCoreStep = 1000 / 30;
+  if (executeCoreGameTick._lastVisibleStep && currentTimestamp - executeCoreGameTick._lastVisibleStep < minimumCoreStep) {
+    requestAnimationFrame(executeCoreGameTick);
+    return;
+  }
+  executeCoreGameTick._lastVisibleStep = currentTimestamp;
   const baseDeltaTime = Math.min(0.25, Math.max(0, (currentTimestamp - cronosPreviousTimestamp) / 1000));
   const dimensionalDeltaTime = baseDeltaTime * getGameSpeedMultiplier();
   cronosPreviousTimestamp = currentTimestamp;
@@ -3930,7 +3937,7 @@ function executeCoreGameTick(currentTimestamp) {
   runInternalAutomation();
 
   achievementCheckTimer += baseDeltaTime;
-  if (!hidden && achievementCheckTimer >= 1.2) {
+  if (!hidden && achievementCheckTimer >= 2.0) {
     if (typeof checkAchievements === "function") checkAchievements();
     achievementCheckTimer = 0;
   }
@@ -4339,12 +4346,11 @@ try {
 if (!window.__visualsEnergyPoller) {
   window.__visualsEnergyPoller = setInterval(() => {
     try {
+      if (window.__CORE_LOOP || document.hidden) return;
       const energy = (typeof game !== 'undefined' && typeof game.energy !== 'undefined') ? game.energy : null;
-      if (energy !== null && typeof window.updateDynamicCoreAndResourceVisuals === 'function') {
-        window.updateDynamicCoreAndResourceVisuals(energy);
-      }
+      if (energy !== null && typeof window.updateDynamicCoreAndResourceVisuals === 'function') window.updateDynamicCoreAndResourceVisuals(energy);
     } catch(e) {}
-  }, 2000);
+  }, 8000);
 }
 
 /* -------------------------------------------------------------------------
@@ -4394,7 +4400,7 @@ function checkAchievements() {
 if (!window.__achievementPoller) {
   window.__achievementPoller = setInterval(() => {
     try {
-      checkAchievements();
+      if (!window.__CORE_LOOP) checkAchievements();
       
       if (typeof game !== 'undefined' && typeof game.energy !== 'undefined') {
         if (typeof checkInfinityMilestone === 'function') {
@@ -4407,7 +4413,7 @@ if (!window.__achievementPoller) {
         renderAchievementsList();
       }
     } catch(e) {}
-  }, 2500);
+  }, 4000);
 }
 })();
 /**

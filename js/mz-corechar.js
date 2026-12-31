@@ -128,7 +128,7 @@
   // Space-key behavior is centralized in mz-quality-and-feature-suite.js.
 
 
-  setInterval(syncColor, 200);
+  setInterval(syncColor, 1000);
   if(document.readyState==="complete"){ mount(); hookSound(); }
   else addEventListener("load", function(){ mount(); hookSound(); });
 })();

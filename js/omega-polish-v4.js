@@ -332,7 +332,7 @@
         finally{setTimeout(function(){core.__omegaV4SyntheticHandling=false;},0);}
       });
     }
-    window.setInterval(function(){try{updateUi();}catch(_){}},250);
+    window.setInterval(function(){try{updateUi();}catch(_){}},500);
     updateUi();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
