@@ -50,3 +50,18 @@ Validation performed
 - Season-date tests passed for Jan 1, Jan 7, Jan 8, Mar 1/11, Jun 1, Sep 1, Dec 1, and Dec 31.
 - KNclickgame.html SHA-256 was compared against the original supplied project and remained unchanged.
 - A full Chromium visual smoke test could not be completed in this environment because the headless browser did not exit/dump the DOM before timeout. Therefore final visual verification on the target browser remains recommended.
+
+
+4) Seasonal Chronicle / Collection Expansion
+- Added a separate `omega_seasonal_chronicle_v1` sidecar save. The original game save key/schema and KN edition remain untouched.
+- Added a twelve-month event calendar: New Year (Jan 1–7), Winter (Jan 8–Feb), Early Spring (Mar), Spring (Apr), Fresh Green (May), Early Summer/Rain (Jun), Summer (Jul), Summer Festival (Aug), Early Autumn (Sep), Autumn (Oct), Autumn Night (Nov), and Christmas (Dec).
+- Added annual event attendance history, monthly stamps, seasonal limited badges, yearly New Year medals, four-season completion, twelve-month completion, half-year participation, and chronicle-keeper achievements.
+- Added unlocked seasonal backgrounds, manual theme re-display, calendar-follow mode, favorite theme selection/re-apply, and JSON record export.
+- Added once-per-local-date rare-event rolls: OMEGA RIFT (0.08%), GOLDEN COMET (0.52%), ENERGY OVERDRIVE (1.2%), and AURORA GATE (1.2%). A daily roll is stored so refreshing does not reroll the same date.
+- Rare reward claims in MZ grant an energy cache based on the current CPS (45–180 seconds of production) and call the existing save/UI refresh APIs when available. Other pages can still record the discovery and unlock the collection item without changing unrelated page state.
+- Added a richer multi-layer nebula/starfield backdrop with slow, low-intensity motion; respects Comfort, Focus, and reduced-motion settings. A dedicated SEASON ARCHIVE entry opens the collection panel.
+- The archive and theme UI are included on all pages already using the shared seasonal module; `KNclickgame.html` is not modified.
+
+Additional validation
+- New seasonal collection script passes Node syntax validation.
+- Rechecked script references, yearly date mapping, existing page integration, and KN file identity after packaging.

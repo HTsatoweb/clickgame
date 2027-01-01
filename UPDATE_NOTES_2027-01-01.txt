@@ -1,0 +1,78 @@
+INFINITY MATRIX / CLICKGAME — Seasonal Chronicle Expansion v4
+Build date: 2027-01-01 (JST)
+
+Scope
+- Expanded the seasonal calendar and collection system across the shared project pages.
+- Preserved the existing core game save schema and MOD runtime.
+- KNclickgame.html remains byte-for-byte unchanged from the supplied archive.
+
+1) Twelve monthly worlds
+- Jan 1–7: NEW YEAR.
+- Jan 8–Feb: WINTER.
+- Mar: EARLY SPRING.
+- Apr: SPRING.
+- May: FRESH GREEN.
+- Jun: EARLY SUMMER / RAIN.
+- Jul: SUMMER.
+- Aug: SUMMER FESTIVAL.
+- Sep: EARLY AUTUMN.
+- Oct: AUTUMN.
+- Nov: AUTUMN NIGHT.
+- Dec: CHRISTMAS.
+- Date transitions blend gradually rather than swapping abruptly; the New Year theme remains fixed for Jan 1–7.
+- Added rain streaks, seasonal ground/ornament variants, summer festival accents, and the expanded palette transitions.
+
+2) Seasonal Chronicle / Collection
+- Added `js/omega-seasonal-collection.js` and a separate localStorage sidecar named `omega_seasonal_chronicle_v1`.
+- Records annual attendance days, visited months, visited seasons, month stamps, seasonal badges, and event discoveries.
+- Added annual New Year medals, four-season completion, twelve-month completion, six-month explorer, and 30-visit chronicle achievements.
+- Added the SEASON ARCHIVE panel with Today, Badges & Achievements, Annual History, and Backgrounds & Themes tabs.
+- Unlocks seasonal backgrounds through participation; allows manual theme re-display, calendar-follow mode, favorite theme selection/re-apply, and JSON record export.
+- Records begin when the updated version is first used; the system does not invent or backfill historical participation.
+
+3) Rare event discoveries
+- Adds fixed per-local-date rolls, saved so refreshing does not reroll the same day:
+  - OMEGA RIFT — 0.08%.
+  - GOLDEN COMET — 0.52%.
+  - ENERGY OVERDRIVE — 1.2%.
+  - AURORA GATE — 1.2%.
+- A discovered event appears in the Chronicle and can be claimed once.
+- On MZ pages, the reward cache is calculated from the current CPS (45–180 seconds of production, depending on the event), then uses the existing save/UI refresh hooks when available.
+- OMEGA RIFT also unlocks an OMEGA background and badge.
+- Other shared pages can record discoveries and unlock collection themes without changing unrelated page state.
+
+4) Visual ambience and comfort
+- Added a multi-layer cosmic backdrop with subtle star points, slow nebula drift, and a low horizon glow to make the previous plain background feel more complete.
+- Existing Comfort and Focus modes reduce the effect intensity; Focus stops the background motion. `prefers-reduced-motion` disables the motion as well.
+- The collection panel is responsive for narrow screens and includes close/Escape handling and touch-sized controls.
+
+5) Data and compatibility
+- Main game save data and its save key are not modified by the Chronicle.
+- Chronicle data is local to the current browser/device profile; it does not automatically sync across devices or browsers.
+- Records are exported as JSON from the archive panel.
+- `KNclickgame.html` is intentionally excluded from the new scripts and styling.
+
+Validation
+- JavaScript syntax checks are run on every JavaScript file in the project.
+- Local script references in the supplied HTML files are checked for missing paths.
+- Monthly date mapping, New Year boundaries, annual month/season completion, and the KN file byte identity are checked.
+- A full visual browser smoke test could not be completed in this environment; final visual inspection in the target browser is still recommended.
+
+---
+
+OMEGA QUANTUM CURSOR / VISUAL POLISH v5
+Build date: 2027-01-01 (JST)
+
+- Added a new game-exclusive pointer set: `assets/omega-quantum-cursor.png` and `assets/omega-quantum-pointer.png`, authored as original SVG artwork and rasterized for browser cursor compatibility. The SVG source files are included alongside the PNGs.
+- The legacy `cursor.png` and `pointer.png` assets are not referenced by any HTML, CSS, or JavaScript.
+- Added `js/mz-game-cursor.js` to standard project pages (index, main game, ending, rules, download). `KNclickgame.html` remains unchanged and does not load the cursor module.
+- The pointer uses native CSS cursor images: no canvas, requestAnimationFrame loop, mousemove polling, third-party library, or continuous animation.
+- Added an ON/OFF switch to WORLD TOOLS. The preference is stored under `omega_quantum_cursor_enabled_v1`; touch-only devices keep their native behavior.
+- Expanded the layered cosmic page backdrop with extra star layers, subtle color haze, and a restrained nebula field. Existing Comfort, Focus, and reduced-motion behavior remains in place.
+
+Validation for v5
+- `node --check`: all 38 JavaScript files passed.
+- Both new SVG source files parse as valid XML; both generated PNG cursor assets are present.
+- All five standard HTML pages reference the cursor module; `KNclickgame.html` has no cursor module reference and is byte-for-byte unchanged from v4.
+- Legacy cursor image filenames have no references in HTML, CSS, or JavaScript.
+- Headless browser navigation was blocked by the execution environment, so an interactive visual smoke test could not be completed here. The switch and file paths were checked statically; please do the final visual check in the target browser.

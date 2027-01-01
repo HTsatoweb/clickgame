@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38">
+  <defs>
+    <linearGradient id="q" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4ffff"/>
+      <stop offset=".45" stop-color="#70fbef"/>
+      <stop offset="1" stop-color="#168dcc"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#5ff7ee" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#5ff7ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="22.4" cy="21.2" r="14.1" fill="url(#halo)"/>
+  <circle cx="22.4" cy="21.2" r="10.5" fill="none" stroke="#6ff8ef" stroke-width="1.15" opacity=".68"/>
+  <circle cx="22.4" cy="21.2" r="6.7" fill="none" stroke="#f0d28a" stroke-width=".8" opacity=".9" stroke-dasharray="2.1 2.3"/>
+  <path d="M3.3 2.1 5.1 29.1 12.1 22.4 18.1 33.1 23.1 30.4 17.1 19.8 28.9 18.4Z" fill="#061322" stroke="#eaffff" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M6.1 6.1 7.3 24.2 12.6 19.2 18.9 29.8 20.7 28.8 14.7 18.1 24 16.8Z" fill="url(#q)" stroke="#1b5368" stroke-width=".65" stroke-linejoin="round"/>
+  <path d="m7.3 7.1 13.5 9.2-5.9.7Z" fill="#ffffff" opacity=".7"/>
+  <circle cx="9.2" cy="8.4" r="1.35" fill="#f6d98f" stroke="#fff5d6" stroke-width=".45"/>
+  <circle cx="31.5" cy="10.3" r="1.25" fill="#f6d98f"/>
+</svg>

@@ -7,9 +7,15 @@
 
   var DAY = 86400000;
   var PALETTES = {
-    spring:   { label:'春 / SPRING', emoji:'🌸', rgb:[73,154,91], accent:[159,236,135], colors:['#f9a8d4','#fbcfe8','#86efac','#bef264'], kind:'petal', icon:'🌱', ui:{energy:'#6ee7a0',upgrade:'#f9a8d4',antimatter:'#fb7185',timeline:'#34d399',galaxy:'#a3e635',kimo:'#86efac'}, ambience:'若葉が広がり、桜の花びらが舞う季節。' },
-    summer:   { label:'夏 / SUMMER', emoji:'🌊', rgb:[28,119,170], accent:[103,218,245], colors:['#7dd3fc','#38bdf8','#fde68a','#bae6fd'], kind:'sea', icon:'☀', ui:{energy:'#38bdf8',upgrade:'#facc15',antimatter:'#fb7185',timeline:'#818cf8',galaxy:'#22d3ee',kimo:'#67e8f9'}, ambience:'青い海のゆらめきと、太陽のきらめき。' },
-    autumn:   { label:'秋 / AUTUMN', emoji:'🍁', rgb:[157,82,39], accent:[247,171,83], colors:['#f59e0b','#fb923c','#dc6b43','#eabf68'], kind:'leaf', icon:'🍂', ui:{energy:'#fb923c',upgrade:'#fbbf24',antimatter:'#f87171',timeline:'#d97706',galaxy:'#eab308',kimo:'#a3a635'}, ambience:'赤や金色の葉がゆっくり舞い落ちる季節。' },
+    earlySpring:{label:'春の目覚め / EARLY SPRING',emoji:'🌱',rgb:[67,135,83],accent:[166,226,151],colors:['#bbf7d0','#86efac','#fbcfe8','#d9f99d'],kind:'petal',icon:'🌱',ui:{energy:'#86efac',upgrade:'#bbf7d0',antimatter:'#fb7185',timeline:'#34d399',galaxy:'#a3e635',kimo:'#bef264'},ambience:'雪解けの大地に小さな芽が顔を出し、春が始まる。'},
+    spring:   { label:'春 / SPRING', emoji:'🌸', rgb:[145,91,121], accent:[255,185,213], colors:['#f9a8d4','#fbcfe8','#86efac','#bef264'], kind:'petal', icon:'🌱', ui:{energy:'#6ee7a0',upgrade:'#f9a8d4',antimatter:'#fb7185',timeline:'#34d399',galaxy:'#a3e635',kimo:'#86efac'}, ambience:'桜色の花びら、蝶、若葉があふれる春。' },
+    freshGreen:{label:'新緑 / FRESH GREEN',emoji:'🍃',rgb:[45,121,78],accent:[171,235,151],colors:['#86efac','#bef264','#d9f99d','#fef3c7'],kind:'leaf',icon:'🍃',ui:{energy:'#4ade80',upgrade:'#bef264',antimatter:'#fb7185',timeline:'#34d399',galaxy:'#a3e635',kimo:'#86efac'},ambience:'木漏れ日とみずみずしい若葉が広がる。'},
+    earlySummer:{label:'初夏 / EARLY SUMMER',emoji:'☔',rgb:[36,111,128],accent:[151,222,234],colors:['#bae6fd','#7dd3fc','#a7f3d0','#c4b5fd'],kind:'rain',icon:'☔',ui:{energy:'#67e8f9',upgrade:'#a5f3fc',antimatter:'#fb7185',timeline:'#5eead4',galaxy:'#38bdf8',kimo:'#99f6e4'},ambience:'雨粒が窓を伝い、紫陽花が雨に濡れて輝く。'},
+    summer:   { label:'夏 / SUMMER', emoji:'🌊', rgb:[28,119,170], accent:[103,218,245], colors:['#7dd3fc','#38bdf8','#fde68a','#bae6fd'], kind:'sea', icon:'☀', ui:{energy:'#38bdf8',upgrade:'#facc15',antimatter:'#fb7185',timeline:'#818cf8',galaxy:'#22d3ee',kimo:'#67e8f9'}, ambience:'青い海のゆらめき、水面反射、太陽のきらめき。' },
+    summerFestival:{label:'夏祭り / SUMMER FESTIVAL',emoji:'🏮',rgb:[104,63,111],accent:[255,207,135],colors:['#fcd34d','#fb7185','#c4b5fd','#7dd3fc'],kind:'spark',icon:'🏮',ui:{energy:'#fbbf24',upgrade:'#fcd34d',antimatter:'#fb7185',timeline:'#c084fc',galaxy:'#67e8f9',kimo:'#f9a8d4'},ambience:'提灯の灯りと花火が夏の夜空を彩る。'},
+    earlyAutumn:{label:'秋の気配 / EARLY AUTUMN',emoji:'🍃',rgb:[133,105,58],accent:[238,190,111],colors:['#d9f99d','#fcd34d','#fb923c','#fde68a'],kind:'leaf',icon:'🍃',ui:{energy:'#fbbf24',upgrade:'#fde68a',antimatter:'#fb7185',timeline:'#d97706',galaxy:'#eab308',kimo:'#a3a635'},ambience:'風が涼しくなり、木々が少しずつ色づき始める。'},
+    autumn:   { label:'秋 / AUTUMN', emoji:'🍁', rgb:[157,82,39], accent:[247,171,83], colors:['#f59e0b','#fb923c','#dc6b43','#eabf68'], kind:'leaf', icon:'🍂', ui:{energy:'#fb923c',upgrade:'#fbbf24',antimatter:'#f87171',timeline:'#d97706',galaxy:'#eab308',kimo:'#a3a635'}, ambience:'赤や金色の葉がゆっくり舞い落ちる紅葉の森。' },
+    lateAutumn:{label:'秋夜 / AUTUMN NIGHT',emoji:'🌌',rgb:[77,73,120],accent:[194,178,255],colors:['#c4b5fd','#fbbf24','#a5b4fc','#fdba74'],kind:'spark',icon:'🌌',ui:{energy:'#a5b4fc',upgrade:'#c4b5fd',antimatter:'#fb7185',timeline:'#a78bfa',galaxy:'#818cf8',kimo:'#ddd6fe'},ambience:'澄んだ秋の夜空に星屑が流れ、琥珀色の灯りがともる。'},
     winter:   { label:'冬 / WINTER', emoji:'❄️', rgb:[65,111,160], accent:[183,225,255], colors:['#e0f2fe','#bae6fd','#ffffff','#bfdbfe'], kind:'snow', icon:'❄', ui:{energy:'#7dd3fc',upgrade:'#e0f2fe',antimatter:'#fb7185',timeline:'#a5b4fc',galaxy:'#38bdf8',kimo:'#a5f3fc'}, ambience:'静かな雪と、澄んだ冬の空気。' },
     christmas:{ label:'クリスマス / CHRISTMAS', emoji:'🎄', rgb:[83,111,78], accent:[255,207,111], colors:['#f8fafc','#fca5a5','#fcd34d','#86efac'], kind:'snow', icon:'🎄', ui:{energy:'#86efac',upgrade:'#fcd34d',antimatter:'#fca5a5',timeline:'#6ee7b7',galaxy:'#fde68a',kimo:'#4ade80'}, ambience:'雪、イルミネーション、赤と緑とゴールド。' },
     newyear:  { label:'お正月 / NEW YEAR', emoji:'🎍', rgb:[135,104,46], accent:[255,221,130], colors:['#fde68a','#fff7d6','#fb7185','#fbbf24'], kind:'spark', icon:'🎍', ui:{energy:'#facc15',upgrade:'#fef08a',antimatter:'#fb7185',timeline:'#f59e0b',galaxy:'#fde68a',kimo:'#86efac'}, ambience:'新年の金色の光と、華やかな祝福のきらめき。' }
@@ -35,32 +41,35 @@
   function getSeasonInfo(date){
     var y=date.getFullYear(),m=date.getMonth()+1,day=date.getDate();
     var fraction=(date.getHours()*3600+date.getMinutes()*60+date.getSeconds())/86400;
-    var current=m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':m===12?'christmas':'winter';
-    var from=current,to=current,blend=1,special='';
-
-    // New Year is fully active every Jan 1–7. The preceding week blends Christmas into it.
-    if(m===1&&day<=7){current='newyear';from='newyear';to='newyear';blend=1;special='newyear';}
-    else if(m===1&&day<=14){from='newyear';to='winter';blend=smooth(((day-8)+fraction)/7);current='winter';}
-    else if(m===12&&day>=25){from='christmas';to='newyear';blend=smooth(((day-25)+fraction)/7);current='christmas';}
-    else {
-      // Blend each seasonal boundary continuously for ten days before and after it.
-      var boundaries=[
-        {month:3,from:'winter',to:'spring'},
-        {month:6,from:'spring',to:'summer'},
-        {month:9,from:'summer',to:'autumn'},
-        {month:12,from:'autumn',to:'christmas'}
-      ];
-      var stamp=date.getTime(),found=null;
-      for(var i=0;i<boundaries.length;i++){
-        var b=boundaries[i],edge=new Date(y,b.month-1,1).getTime();
-        var delta=(stamp-edge)/DAY_MS;
-        if(delta>=-10&&delta<=10){found={b:b,delta:delta};break;}
+    var current=m===1&&day<=7?'newyear':m<=2?'winter':m===3?'earlySpring':m===4?'spring':m===5?'freshGreen':m===6?'earlySummer':m===7?'summer':m===8?'summerFestival':m===9?'earlyAutumn':m===10?'autumn':m===11?'lateAutumn':'christmas';
+    var from=current,to=current,blend=1,special=current==='newyear'?'newyear':'';
+    var stamp=date.getTime(),edge=null,transition=null;
+    // Three-day soft transitions keep the monthly event changes smooth without changing the event dates.
+    var transitions=[
+      {month:1,day:8,from:'newyear',to:'winter'},
+      {month:3,day:1,from:'winter',to:'earlySpring'},
+      {month:4,day:1,from:'earlySpring',to:'spring'},
+      {month:5,day:1,from:'spring',to:'freshGreen'},
+      {month:6,day:1,from:'freshGreen',to:'earlySummer'},
+      {month:7,day:1,from:'earlySummer',to:'summer'},
+      {month:8,day:1,from:'summer',to:'summerFestival'},
+      {month:9,day:1,from:'summerFestival',to:'earlyAutumn'},
+      {month:10,day:1,from:'earlyAutumn',to:'autumn'},
+      {month:11,day:1,from:'autumn',to:'lateAutumn'},
+      {month:12,day:1,from:'lateAutumn',to:'christmas'}
+    ];
+    if(special!=='newyear'){
+      for(var i=0;i<transitions.length;i++){
+        var t=transitions[i];edge=new Date(y,t.month-1,t.day).getTime();var delta=(stamp-edge)/DAY_MS;
+        if(delta>=0&&delta<3){transition={item:t,delta:delta};break;}
       }
-      if(found){from=found.b.from;to=found.b.to;blend=smooth((found.delta+10)/20);current=found.b.to;}
+      // The final three days of December gently lead into the fixed Jan 1–7 celebration.
+      if(!transition&&m===12&&day>=29){transition={item:{from:'christmas',to:'newyear'},delta:day-29+fraction};}
+      if(transition){from=transition.item.from;to=transition.item.to;blend=smooth(transition.delta/3);}
     }
     var p1=PALETTES[from]||PALETTES[current],p2=PALETTES[to]||PALETTES[current];
     var keys=['energy','upgrade','antimatter','timeline','galaxy','kimo'];
-    var ui={energy:mixHex(p1.rgb?rgbToHex(p1.rgb):'#65c8dc',p2.rgb?rgbToHex(p2.rgb):'#65c8dc',blend)};
+    var ui={energy:mixHex(rgbToHex(p1.rgb),rgbToHex(p2.rgb),blend)};
     keys.forEach(function(k){
       var defaults={energy:'#38bdf8',upgrade:'#facc15',antimatter:'#fb7185',timeline:'#a78bfa',galaxy:'#22d3ee',kimo:'#86efac'};
       var c1=(p1.ui&&p1.ui[k])||defaults[k],c2=(p2.ui&&p2.ui[k])||defaults[k];ui[k]=mixHex(c1,c2,blend);
@@ -68,7 +77,7 @@
     var palette={rgb:mixColor(p1.rgb,p2.rgb,blend),accent:mixColor(p1.accent,p2.accent,blend),colors:p1.colors.map(function(c,i){return mixHex(c,p2.colors[i%p2.colors.length],blend);}),kind:blend<.5?p1.kind:p2.kind,ui:ui};
     var label=(from!==to&&blend>.015&&blend<.985)?(p1.emoji+' '+p2.emoji+' SEASON SHIFT'):(PALETTES[current]||PALETTES.winter).label;
     var description=special==='newyear'?PALETTES.newyear.ambience:(blend<.5?p1.ambience:p2.ambience);
-    return {id:current,eventKey:y+'-'+m+'-'+day,label:label,emoji:(PALETTES[current]||PALETTES.winter).emoji,description:description,from:from,to:to,blend:blend,palette:palette,isNewYear:special==='newyear',isChristmas:(m===12&&day<25)||from==='christmas'||to==='christmas',year:y};
+    return {id:current,eventKey:y+'-'+current,label:label,emoji:(PALETTES[current]||PALETTES.winter).emoji,description:description,from:from,to:to,blend:blend,palette:palette,isNewYear:special==='newyear',isChristmas:m===12||from==='christmas'||to==='christmas',year:y};
   }
 
   function signature(next){return [next.id,next.from,next.to,Math.round(next.blend*25000)].join('|');}
@@ -148,6 +157,12 @@
       html[data-season="winter"] .seasonal-button-ornament{color:#e0f2fe}
       html[data-season="christmas"] .seasonal-button-ornament{color:#fcd34d}
       html[data-season="newyear"] .seasonal-button-ornament{color:#fde68a}
+      html[data-season="earlySpring"] .seasonal-button-ornament{color:#bbf7d0}
+      html[data-season="freshGreen"] .seasonal-button-ornament{color:#bef264}
+      html[data-season="earlySummer"] .seasonal-button-ornament{color:#a5f3fc}
+      html[data-season="summerFestival"] .seasonal-button-ornament{color:#fcd34d}
+      html[data-season="earlyAutumn"] .seasonal-button-ornament{color:#fde68a}
+      html[data-season="lateAutumn"] .seasonal-button-ornament{color:#c4b5fd}
       @media(max-width:760px){.omega-season-badge{font-size:9px}#seasonalFxCanvas{opacity:.62}}
       @media(prefers-reduced-motion:reduce){#seasonalFxCanvas{opacity:.18}.seasonal-button-ornament{transition:none!important}}
       .omega-season-widget{display:inline-flex;align-items:center;justify-content:center;gap:6px;vertical-align:middle;max-width:100%;}
@@ -163,6 +178,12 @@
       #omegaWorldToolsPanel .owt-close{min-width:36px;min-height:34px;padding:4px 9px;}
       #omegaWorldToolsPanel .owt-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0;}
       #omegaWorldToolsPanel .owt-mode[aria-pressed="true"]{border-color:var(--season-accent);background:rgba(var(--season-rgb),.5);box-shadow:inset 0 -2px 0 var(--season-accent);}
+      #omegaWorldToolsPanel .owt-cursor-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(var(--season-accent-rgb),.24);border-radius:11px;background:linear-gradient(110deg,rgba(var(--season-rgb),.2),rgba(4,13,25,.5));}
+      #omegaWorldToolsPanel .owt-cursor-copy{display:grid;gap:2px;min-width:0;}
+      #omegaWorldToolsPanel .owt-cursor-copy strong{font-size:11px;color:#eaf8ff;}
+      #omegaWorldToolsPanel .owt-cursor-copy small{font-size:9px;color:#91a9be;line-height:1.4;}
+      #omegaWorldToolsPanel #omegaGameCursorToggle{min-width:58px;flex:0 0 auto;font-weight:900;letter-spacing:.06em;}
+      #omegaWorldToolsPanel #omegaGameCursorToggle[aria-pressed="true"]{border-color:var(--season-accent);background:rgba(var(--season-rgb),.55);color:#fff;}
       #omegaWorldToolsPanel .owt-note{margin:5px 0 10px;color:#9eb2c6;font-size:10px;}
       #omegaWorldToolsPanel .owt-sep{height:1px;margin:12px 0;background:rgba(var(--season-accent-rgb),.2);}
       #omegaWorldToolsPanel .owt-mod-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;}
@@ -318,10 +339,14 @@
   function buildWorldToolsPanel(){
     if(toolsPanel&&toolsPanel.isConnected)return toolsPanel;
     toolsPanel=document.createElement('section');toolsPanel.id='omegaWorldToolsPanel';toolsPanel.hidden=true;toolsPanel.setAttribute('role','dialog');toolsPanel.setAttribute('aria-modal','false');toolsPanel.setAttribute('aria-label','表示設定とMODコード保管庫');
-    toolsPanel.innerHTML='<div class="owt-head"><strong>WORLD TOOLS / 快適設定</strong><button class="owt-close" type="button" aria-label="閉じる">✕</button></div><div>表示モード</div><div class="owt-modes"><button class="owt-mode" type="button" data-ui-mode="standard">標準</button><button class="owt-mode" type="button" data-ui-mode="comfort">やさしい</button><button class="owt-mode" type="button" data-ui-mode="focus">集中</button></div><p class="owt-note" id="omegaToolsModeNote">標準：季節の演出と通常のゲーム表示。</p><div class="owt-sep"></div><button class="owt-mod-toggle" type="button" id="omegaModVaultToggle" aria-expanded="false"><span>🧩 MODコード保管庫</span><span>＋</span></button><section id="omegaModVault" hidden><label class="owt-field">MOD名<input id="omegaModName" maxlength="80" placeholder="例：表示拡張 MOD"></label><label class="owt-field">メモ（任意）<input id="omegaModNote" maxlength="300" placeholder="用途・必要なバージョンなど"></label><label class="owt-field">読み込みコード<textarea id="omegaModCode" spellcheck="false" placeholder="// MODの読み込みコードを保存\n// 保存後、必要なときに既存のMOD入力欄へ読み込めます"></textarea></label><div class="owt-actions"><button type="button" id="omegaModSave">コードを保存</button><button type="button" id="omegaModExport">書き出し</button><button type="button" id="omegaModImportButton">読み込み</button><input type="file" id="omegaModImportFile" accept=".json,application/json" hidden></div><label class="owt-field">保存済みコードを検索<input id="omegaModSearch" type="search" placeholder="名前・メモ・コードで検索"></label><div class="owt-list" id="omegaModVaultList"></div><p class="owt-note">コードはこのブラウザ内に保存されます。自動実行はしません。読み込み後に内容を確認してから、ゲームのMOD入力欄で適用してください。</p></section><div class="owt-note" id="omegaToolsStatus" role="status" aria-live="polite">設定はこのブラウザに保存されます。</div>';
+    toolsPanel.innerHTML='<div class="owt-head"><strong>WORLD TOOLS / 快適設定</strong><button class="owt-close" type="button" aria-label="閉じる">✕</button></div><div>表示モード</div><div class="owt-modes"><button class="owt-mode" type="button" data-ui-mode="standard">標準</button><button class="owt-mode" type="button" data-ui-mode="comfort">やさしい</button><button class="owt-mode" type="button" data-ui-mode="focus">集中</button></div><p class="owt-note" id="omegaToolsModeNote">標準：季節の演出と通常のゲーム表示。</p><div class="owt-cursor-row"><div class="owt-cursor-copy"><strong>◇ OMEGA専用カーソル</strong><small>軽量SVG / 外部画像・常時アニメーションなし</small></div><button id="omegaGameCursorToggle" type="button" aria-pressed="true">ON</button></div><p class="owt-note">タッチ端末では標準カーソル表示を維持します。</p><div class="owt-sep"></div><button class="owt-mod-toggle" type="button" id="omegaModVaultToggle" aria-expanded="false"><span>🧩 MODコード保管庫</span><span>＋</span></button><section id="omegaModVault" hidden><label class="owt-field">MOD名<input id="omegaModName" maxlength="80" placeholder="例：表示拡張 MOD"></label><label class="owt-field">メモ（任意）<input id="omegaModNote" maxlength="300" placeholder="用途・必要なバージョンなど"></label><label class="owt-field">読み込みコード<textarea id="omegaModCode" spellcheck="false" placeholder="// MODの読み込みコードを保存\n// 保存後、必要なときに既存のMOD入力欄へ読み込めます"></textarea></label><div class="owt-actions"><button type="button" id="omegaModSave">コードを保存</button><button type="button" id="omegaModExport">書き出し</button><button type="button" id="omegaModImportButton">読み込み</button><input type="file" id="omegaModImportFile" accept=".json,application/json" hidden></div><label class="owt-field">保存済みコードを検索<input id="omegaModSearch" type="search" placeholder="名前・メモ・コードで検索"></label><div class="owt-list" id="omegaModVaultList"></div><p class="owt-note">コードはこのブラウザ内に保存されます。自動実行はしません。読み込み後に内容を確認してから、ゲームのMOD入力欄で適用してください。</p></section><div class="owt-note" id="omegaToolsStatus" role="status" aria-live="polite">設定はこのブラウザに保存されます。</div>';
     document.body.appendChild(toolsPanel);
     toolsPanel.querySelector('.owt-close').addEventListener('click',function(){toolsPanel.hidden=true;if(toolsButton)toolsButton.setAttribute('aria-expanded','false');});
     toolsPanel.querySelectorAll('[data-ui-mode]').forEach(function(b){b.addEventListener('click',function(){setUiMode(b.dataset.uiMode,true);var notes={standard:'標準：季節の演出と通常のゲーム表示。',comfort:'やさしい：動きと光を抑え、タップ領域を広げます。',focus:'集中：背景アニメーションと強い装飾を抑え、操作に集中できます。'};toolsPanel.querySelector('#omegaToolsModeNote').textContent=notes[uiMode];showToolsMessage('表示モードを「'+b.textContent+'」にしました。');});});
+    var cursorToggle=toolsPanel.querySelector('#omegaGameCursorToggle');
+    function syncGameCursorToggle(){var api=window.MZGameCursor,enabled=!!(api&&api.isEnabled());cursorToggle.setAttribute('aria-pressed',String(enabled));cursorToggle.textContent=enabled?'ON':'OFF';cursorToggle.title=enabled?'OMEGA専用カーソルを使用中':'システム標準カーソルを使用中';}
+    syncGameCursorToggle();
+    cursorToggle.addEventListener('click',function(){var api=window.MZGameCursor;if(!api){showToolsMessage('専用カーソルを読み込めませんでした。');return;}var enabled=api.toggle();syncGameCursorToggle();showToolsMessage(enabled?'OMEGA専用カーソルをONにしました。':'システム標準カーソルに戻しました。');});
     var toggle=toolsPanel.querySelector('#omegaModVaultToggle'),vault=toolsPanel.querySelector('#omegaModVault');toggle.addEventListener('click',function(){vault.hidden=!vault.hidden;toggle.setAttribute('aria-expanded',String(!vault.hidden));toggle.lastElementChild.textContent=vault.hidden?'＋':'−';if(!vault.hidden)renderModEntries('');});
     toolsPanel.querySelector('#omegaModSave').addEventListener('click',function(){var name=toolsPanel.querySelector('#omegaModName').value.trim(),note=toolsPanel.querySelector('#omegaModNote').value.trim(),code=toolsPanel.querySelector('#omegaModCode').value;if(!name||!code.trim()){showToolsMessage('MOD名と読み込みコードを入力してください。');return;}if(code.length>80000){showToolsMessage('1件あたり80,000文字以内にしてください。');return;}var list=readModEntries().slice();list.unshift({id:'mod-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:name,note:note,code:code,updatedAt:Date.now()});if(!persistModEntries(list)){showToolsMessage('保存できませんでした。件数や容量を減らしてください。');return;}toolsPanel.querySelector('#omegaModName').value='';toolsPanel.querySelector('#omegaModNote').value='';toolsPanel.querySelector('#omegaModCode').value='';renderModEntries(toolsPanel.querySelector('#omegaModSearch').value);showToolsMessage('MODコードを保存しました。');});
     toolsPanel.querySelector('#omegaModExport').addEventListener('click',exportModEntries);
@@ -380,6 +405,7 @@
   function drawSnow(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.alpha*.8;ctx.strokeStyle=p.color;ctx.lineWidth=Math.max(.7,p.size*.23);ctx.lineCap='round';if(p.size<3.1){ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(0,0,p.size*.55,0,Math.PI*2);ctx.fill();}else{for(var i=0;i<3;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(-p.size,0);ctx.lineTo(p.size,0);ctx.stroke();}}ctx.restore();}
   function drawSpark(p){ctx.save();ctx.translate(p.x,p.y);ctx.globalAlpha=p.alpha*(.42+.5*Math.sin(p.phase));ctx.fillStyle=p.color;ctx.shadowBlur=10;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(0,0,p.size*.52,0,Math.PI*2);ctx.fill();ctx.strokeStyle=p.color;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-p.size*1.5,0);ctx.lineTo(p.size*1.5,0);ctx.moveTo(0,-p.size*1.5);ctx.lineTo(0,p.size*1.5);ctx.stroke();ctx.restore();}
   function drawSeaGlint(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(-.25);ctx.globalAlpha=p.alpha*.8;ctx.fillStyle=p.color;ctx.beginPath();ctx.ellipse(0,0,p.size*1.5,p.size*.38,0,0,Math.PI*2);ctx.fill();ctx.restore();}
+  function drawRain(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(.16);ctx.globalAlpha=p.alpha*.58;ctx.strokeStyle=p.color;ctx.lineWidth=Math.max(.7,p.size*.2);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,-p.size*1.5);ctx.lineTo(-p.size*.35,p.size*1.5);ctx.stroke();ctx.restore();}
   function drawSpringGround(now){
     var base=height*.965;ctx.save();ctx.lineCap='round';
     for(var i=0;i<Math.max(35,Math.floor(width/14));i++){
@@ -391,12 +417,19 @@
   function drawEnvironment(now){
     if(!info||!ctx)return;var pal=info.palette,blend=info.blend;
     var grad=ctx.createLinearGradient(0,0,0,height);grad.addColorStop(0,rgb(pal.rgb,.09));grad.addColorStop(.58,'rgba(0,0,0,0)');grad.addColorStop(1,rgb(pal.rgb,.13));ctx.fillStyle=grad;ctx.fillRect(0,0,width,height);
-    if(info.id==='spring'||info.from==='spring'||info.to==='spring')drawSpringGround(now);
-    if(info.id==='summer'||info.from==='summer'||info.to==='summer'){
+    if(['earlySpring','spring','freshGreen'].indexOf(info.id)!==-1||['earlySpring','spring','freshGreen'].indexOf(info.from)!==-1||['earlySpring','spring','freshGreen'].indexOf(info.to)!==-1)drawSpringGround(now);
+    if(['summer','summerFestival','earlySummer'].indexOf(info.id)!==-1||['summer','summerFestival','earlySummer'].indexOf(info.from)!==-1||['summer','summerFestival','earlySummer'].indexOf(info.to)!==-1){
       var amp=height*.013,base=height*.91;
       for(var w=0;w<4;w++){ctx.beginPath();for(var x=0;x<=width;x+=10){var y=base+w*height*.022+Math.sin(x*.011+now*.00042+w*1.3)*amp;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.strokeStyle='rgba(94,211,255,'+(.19-w*.032)+')';ctx.lineWidth=1.2+w*.35;ctx.stroke();}
       for(var h=0;h<4;h++){var hy=height*(.15+h*.1)+Math.sin(now*.0003+h)*9;ctx.beginPath();ctx.moveTo(0,hy);ctx.bezierCurveTo(width*.25,hy-7,width*.55,hy+7,width,hy-2);ctx.strokeStyle='rgba(255,213,130,.08)';ctx.lineWidth=2.4;ctx.stroke();}
       ctx.fillStyle='rgba(255,210,120,.08)';ctx.beginPath();ctx.arc(width*.86,height*.13,Math.min(width,height)*.045,0,Math.PI*2);ctx.fill();
+    }
+    if(info.id==='earlySummer'||info.from==='earlySummer'||info.to==='earlySummer'){
+      var rainGlow=ctx.createLinearGradient(0,0,0,height);rainGlow.addColorStop(0,'rgba(93,196,210,.075)');rainGlow.addColorStop(1,'rgba(12,45,70,.12)');ctx.fillStyle=rainGlow;ctx.fillRect(0,0,width,height);
+    }
+    if(info.id==='summerFestival'||info.from==='summerFestival'||info.to==='summerFestival'){
+      ctx.beginPath();ctx.moveTo(0,34);ctx.bezierCurveTo(width*.22,64,width*.4,13,width*.58,35);ctx.bezierCurveTo(width*.76,56,width*.9,18,width,34);ctx.strokeStyle='rgba(255,204,126,.42)';ctx.lineWidth=1.8;ctx.stroke();
+      var lanterns=Math.max(6,Math.floor(width/150));for(var li=0;li<lanterns;li++){var lx=(li+.5)/lanterns*width,ly=38+Math.sin(li*.9)*9;ctx.globalAlpha=.48+.2*Math.sin(now*.0018+li);ctx.fillStyle=li%2?'#fca5a5':'#fcd34d';ctx.shadowBlur=11;ctx.shadowColor=ctx.fillStyle;ctx.fillRect(lx-4,ly-5,8,13);ctx.shadowBlur=0;}ctx.globalAlpha=1;
     }
     if(info.id==='christmas'||info.to==='christmas'||info.from==='christmas'||info.to==='newyear'){
       ctx.beginPath();ctx.moveTo(0,16);ctx.bezierCurveTo(width*.22,42,width*.38,2,width*.58,24);ctx.bezierCurveTo(width*.76,42,width*.88,8,width,23);ctx.strokeStyle='rgba(104,180,126,.42)';ctx.lineWidth=2.5;ctx.stroke();
@@ -447,7 +480,7 @@
       if(p.x<-20)p.x=width+20;if(p.x>width+20)p.x=-20;
       if(p.y>height+24){p.y=-20;p.x=Math.random()*width;p.kind=chooseKind();p.color=randomColor();}
       if(p.y<-28){p.y=height+10;p.x=Math.random()*width;}
-      if(p.kind==='petal')drawPetal(p);else if(p.kind==='leaf')drawLeaf(p);else if(p.kind==='spark')drawSpark(p);else if(p.kind==='sea')drawSeaGlint(p);else drawSnow(p);
+      if(p.kind==='petal')drawPetal(p);else if(p.kind==='leaf')drawLeaf(p);else if(p.kind==='spark')drawSpark(p);else if(p.kind==='sea')drawSeaGlint(p);else if(p.kind==='rain')drawRain(p);else drawSnow(p);
     }
     drawFireworks(now);
     if(celebrationUntil&&performance.now()>=celebrationUntil){celebrationUntil=0;fireworks=[];if(uiMode==='focus'){ctx.clearRect(0,0,width,height);return;}}
